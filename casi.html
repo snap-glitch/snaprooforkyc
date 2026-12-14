@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Snaproof — casi d'uso</title>
+<meta name="claude:search" content="Catalogo dei servizi e prodotti che oggi chiedono di dimostrare l'identità: conti, credito, cripto, SIM, gioco online, verifica dell'età, hotel, autonoleggio, voli, biglietti nominativi, marketplace. Per ciascuno il processo attuale, la norma o il motivo, e quanto spazio c'è per una prova d'identità riutilizzabile. Si filtra per settore, obbligo e spazio.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#08070F;--panel:#141130;--ink:#F2F1FA;--mut:#9E99C4;--faint:#77739F;--acc:#8E7BFF;--btn:#5B52E0;--pr:#33D6C8;--warn:#F5B947;--neg:#FF7B94;--hair:rgba(255,255,255,.1);--card:rgba(20,17,48,.6);--soft:rgba(255,255,255,.05);--blob:rgba(61,53,201,.3);--mono:"JetBrains Mono",ui-monospace,Menlo,monospace}
+:root[data-theme=light]{color-scheme:light;--bg:#F6F6FB;--panel:#FFFFFF;--ink:#111827;--mut:#5B6072;--faint:#6B7280;--acc:#3D35C9;--btn:#3D35C9;--pr:#0B7F78;--warn:#8A5A00;--neg:#C8325A;--hair:rgba(17,24,39,.12);--card:#FFFFFF;--soft:#F3F3F9;--blob:rgba(91,82,224,.10)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(700px 520px at 6% -8%,var(--blob),transparent 70%),radial-gradient(620px 480px at 98% 10%,var(--blob),transparent 70%)}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
+h1,h2,h3{margin:0;font-weight:500;letter-spacing:-.025em;line-height:1.08;text-wrap:balance}
+.soft{color:var(--mut)}
+.eb{font:500 11px/1 var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--acc);margin:0 0 14px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<style>.emb body{padding-top:var(--sp-pad,64px)}.emb [id]{scroll-margin-top:calc(var(--sp-pad,64px) + 12px)}</style>
+<script>(function(){var d=document.documentElement;if(!d.dataset.theme)d.dataset.theme="dark";if(window.parent!==window){d.classList.add("emb");
+addEventListener("message",function(e){var m=e.data||{},t=m.spTheme;if(t==="dark"||t==="light")d.dataset.theme=t;if(typeof m.spPad==="number")d.style.setProperty("--sp-pad",m.spPad+"px")});
+var ly=0;addEventListener("scroll",function(){var y=Math.max(0,window.scrollY||0);if(Math.abs(y-ly)<8&&y>24)return;var up=y<ly||y<=24;ly=y;try{parent.postMessage({spBar:up?1:0},"*")}catch(e){}},{passive:true});
+try{parent.postMessage({spReady:1},"*")}catch(e){}}})()</script>
+</head>
+<body>
+
+<style>
+.hero{padding:clamp(22px,3.4vw,44px) 0 10px}
+.hero h1{font-size:clamp(30px,4.6vw,52px);max-width:20ch}
+.hero p.l{font-size:clamp(16px,1.5vw,19px);font-weight:300;color:var(--mut);max-width:700px;margin:14px 0 0}
+.kpi{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:26px 0 0}
+.kpi div{border:1px solid var(--hair);border-radius:22px;background:var(--card);padding:16px 18px;font-size:13.5px;color:var(--mut);line-height:1.35}
+.kpi b{display:block;font:700 clamp(28px,3.6vw,40px)/1.05 var(--mono);color:var(--ink);letter-spacing:-.03em;margin-bottom:4px}
+.kpi .a b{color:var(--pr)}
+@media(max-width:700px){.kpi{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section class="hero"><div class="wrap">
+<p class="eb">Mappa dei casi d'uso</p>
+<h1>Dove oggi va dimostrata l'identità<span class="soft">.</span></h1>
+<p class="l">Servizi e prodotti che oggi richiedono documento, selfie o riconoscimento. Per ciascuno: cosa si fa adesso, perché è richiesto e quanto spazio c'è per Snaproof.</p>
+<div class="kpi" id="kpi"></div>
+</div></section>
+
+<style>
+.flt{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;padding:22px 0 16px}
+.seg{display:inline-flex;flex-wrap:wrap;border:1px solid var(--hair);border-radius:22px;padding:4px;background:var(--soft)}
+.seg button{border:0;background:none;border-radius:100px;padding:0 14px;min-height:40px;font-weight:600;font-size:14px;color:var(--mut)}
+.seg button[aria-pressed=true]{background:var(--panel);color:var(--ink);box-shadow:inset 0 0 0 1px var(--acc)}
+.cnt{margin-left:auto;font:500 12px/1 var(--mono);letter-spacing:.1em;color:var(--mut);text-transform:uppercase}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:14px;padding-bottom:10px}
+.uc{border:1px solid var(--hair);border-radius:22px;background:var(--card);padding:20px;display:flex;flex-direction:column;gap:12px}
+.uc header{display:flex;gap:10px;align-items:flex-start}
+.uc h3{font-size:19px;font-weight:600;letter-spacing:-.015em;line-height:1.2}
+.uc .cat{font:500 10.5px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--acc);margin-bottom:7px}
+.uc .ex{font-size:13.5px;color:var(--mut);margin:4px 0 0}
+.fit{margin-left:auto;flex:none;font:700 11px/1 var(--mono);letter-spacing:.08em;border-radius:100px;padding:7px 10px;white-space:nowrap;border:1px solid currentColor}
+.fit.a{color:var(--pr)}.fit.m{color:var(--acc)}.fit.b{color:var(--neg)}
+.uc dl{margin:0;display:grid;gap:10px}
+.uc dt{font:500 10.5px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--faint);margin-bottom:4px}
+.uc dd{margin:0;font-size:14.5px;line-height:1.45}
+.uc dd.sp{color:var(--ink);border-left:2px solid var(--pr);padding-left:10px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto}
+.tags span{font:500 11px/1 var(--mono);letter-spacing:.06em;border-radius:100px;padding:6px 9px;background:var(--soft);color:var(--mut)}
+.tags .v{color:var(--pr)}.tags .n{color:var(--warn)}
+.note{font-size:13px;color:var(--faint);margin:18px 0 0;max-width:920px}
+footer{border-top:1px solid var(--hair);padding:22px max(4vw,16px) 36px;color:var(--faint);font-size:13px;margin-top:34px}
+</style>
+<section><div class="wrap">
+<div class="flt">
+<div class="seg" role="group" aria-label="Settore" id="fc"></div>
+<div class="seg" role="group" aria-label="Spazio per Snaproof" id="ff"></div>
+<span class="cnt" id="cnt"></span>
+</div>
+<div class="grid" id="grid"></div>
+<p class="note">«Verificato» indica che l'obbligo o il fatto è stato riscontrato su una fonte in questa analisi (dicembre 2026); «da verificare» è una valutazione non ancora riscontrata. Lo spazio è una stima interna, non un dato di mercato. Le aziende sono esempi di chi offre il servizio, non clienti. I servizi della pubblica amministrazione sono fuori elenco: li coprono già SPID e CIE.</p>
+</div></section>
+<footer>Snaproof · Mappa dei casi d'uso · dicembre 2026</footer>
+
+<script>
+{
+const UC=[
+ ['Finanza','Conto, carta, conto di pagamento','Banche, neobank, istituti di pagamento','Documento fronte e retro, video-selfie con prova di presenza, oppure SPID o CIE. Nella sessione misurata: quasi 7 minuti.','Antiriciclaggio: d.lgs. 231/2007; regolamento UE 2024/1624 dal 10/7/2027','Legge','m','Consenso, sblocco locale e 3 secondi di ripresa live. Spazio vero su rinnovo periodico dei dati, non sul primo conto: lì arriva il portafoglio pubblico gratuito.',1],
+ ['Finanza','Prestiti, rate, compra ora paga dopo','Finanziarie, banche, servizi di pagamento a rate','Stessa identificazione del conto, più documenti di reddito.','Antiriciclaggio e valutazione del merito creditizio','Legge','m','Identità già pronta; il reddito resta fuori.',0],
+ ['Finanza','Investimenti e trading','Broker online, consulenza automatizzata','Identificazione come per il conto, più questionario di adeguatezza.','Antiriciclaggio e regole sui servizi di investimento','Legge','m','Come per il conto.',0],
+ ['Finanza','Criptovalute','Exchange e portafogli in custodia','Documento e selfie; spesso nuova verifica per alzare i limiti.','Antiriciclaggio esteso ai fornitori di servizi cripto (provvedimento Banca d’Italia del 23/7/2025)','Legge','m','Riuso tra piattaforme diverse: oggi ogni exchange rifà tutto.',1],
+ ['Finanza','Polizze vita e trasferimento di denaro','Compagnie assicurative, money transfer','Documento in agenzia o caricato online.','Antiriciclaggio','Legge','m','Da approfondire: canali fisici ancora dominanti.',0],
+ ['Identità','Firma digitale, SPID, posta certificata','Prestatori di servizi fiduciari','Riconoscimento in video con operatore, oppure con CIE o firma già posseduta.','eIDAS e standard ETSI TS 119 461, obbligatorio per i prestatori qualificati dal 19/8/2027','Legge','m','Snaproof come fornitore del riconoscimento per chi emette firme, non verso l’utente finale.',1],
+ ['Telefonia','SIM, eSIM, portabilità, cambio SIM','Operatori mobili e virtuali','Documento in negozio, oppure video-riconoscimento con foto del documento.','Codice delle comunicazioni elettroniche, art. 98-undetricies: identificazione anche da remoto','Legge','a','La norma ammette già l’identificazione da remoto e le identità digitali equivalenti: attivazione eSIM in pochi secondi.',1],
+ ['Gioco e contenuti','Conto di gioco online','Concessionari di scommesse e casinò online','Dati e foto del documento, convalida entro 30 giorni; dal 13/11/2025 anche SPID o CIE.','D.lgs. 41/2024, art. 6','Legge','m','Solo 4 operatori su 20 hanno la registrazione con CIE: spazio se Snaproof è ammesso come strumento di identificazione.',1],
+ ['Gioco e contenuti','Verifica della maggiore età','Siti per adulti, piattaforme video','Prova dell’età tramite un soggetto terzo, senza rivelare il sito visitato.','Decreto Caivano, art. 13-bis; delibera AGCOM 96/25/CONS, in vigore dal 12/11/2025','Legge','a','Basta l’attributo «maggiorenne»: è la divulgazione selettiva nella forma più semplice.',1],
+ ['Viaggi e mobilità','Autonoleggio','Noleggio a breve termine','Documento e patente al banco, dati inviati alla polizia.','D.L. 113/2018, art. 17: comunicazione dei dati del cliente al sistema CaRGOS','Legge','a','Identità e patente verificate prima del ritiro, dati pronti per l’invio. Il settore usa già fornitori privati.',1],
+ ['Viaggi e mobilità','Car sharing e micromobilità','Auto, scooter e monopattini condivisi','Foto della patente e selfie all’iscrizione.','Scelta dell’operatore: il car sharing è escluso dall’obbligo CaRGOS','Contratto','m','Iscrizione immediata; decide l’operatore, nessun vincolo di legge.',1],
+ ['Viaggi e mobilità','Hotel e affitti brevi','Piattaforme di prenotazione, catene, gestori','Modulo con i dati del documento, foto, riconoscimento all’arrivo.','Testo unico di pubblica sicurezza, art. 109; Consiglio di Stato n. 9101/2025','Legge','m','Toglie la compilazione. Il riconoscimento dal vivo resta obbligatorio.',1],
+ ['Viaggi e mobilità','Check-in dei voli','Compagnie aeree, sistemi di prenotazione','Dati del passaporto digitati a mano.','Dati dei passeggeri richiesti prima della partenza','Legge','b','Già provato con il portafoglio europeo da Amadeus e Lufthansa; credenziali di viaggio UE in arrivo.',1],
+ ['Eventi','Biglietti nominativi','Concerti oltre 5.000 posti, stadi','Nome sul biglietto, documento originale controllato all’ingresso.','Legge 145/2018, in vigore dal 1/7/2019','Legge','m','Controllo all’ingresso con un tocco, ma oggi serve il documento fisico: va verificato se una prova digitale è ammessa.',1],
+ ['Piattaforme','Venditori sui marketplace','Marketplace, app store','Dati dell’impresa, documento del titolare, conto bancario.','Digital Services Act, art. 30, dal 17/2/2024','Legge','m','Copre la persona, non l’impresa: serve anche la verifica aziendale.',1],
+ ['Piattaforme','Lavoro su piattaforma','Consegne a domicilio, trasporto, host','Documento all’iscrizione e selfie periodici contro la cessione dell’account.','Scelta della piattaforma, contro frodi e cessione degli account','Contratto','m','La ripresa live periodica è già nel flusso Snaproof.',0],
+ ['Contratti','Luce, gas, telefonia fissa a distanza','Fornitori di energia e connettività','Foto del documento e registrazione vocale del consenso.','Scelta del fornitore, contro i contratti non richiesti','Contratto','m','Prova di chi ha firmato, senza registrazioni vocali.',0]
+];
+const FIT={a:'Spazio alto',m:'Spazio medio',b:'Spazio basso'};
+const cats=['Tutti',...new Set(UC.map(u=>u[0]))];
+let fc='Tutti',ff='';
+const $=s=>document.querySelector(s);
+const n=f=>UC.filter(f).length;
+$('#kpi').innerHTML=[[UC.length,'servizi che oggi chiedono di dimostrare l’identità',''],[n(u=>u[5]==='Legge'),'per obbligo di legge; gli altri per scelta contro le frodi',''],[n(u=>u[6]==='a'),'con spazio alto per Snaproof','a'],[n(u=>u[8]),'riscontrati su una fonte in questa analisi','']].map(k=>`<div class="${k[2]}"><b>${k[0]}</b>${k[1]}</div>`).join('');
+function chips(el,items,get,set){el.innerHTML=items.map(i=>`<button data-v="${i[0]}" aria-pressed="${get()===i[0]}">${i[1]}</button>`).join('');
+ el.onclick=e=>{const b=e.target.closest('button');if(!b)return;set(b.dataset.v);chips(el,items,get,set);draw()}}
+function draw(){const list=UC.filter(u=>(fc==='Tutti'||u[0]===fc)&&(!ff||u[6]===ff)).sort((x,y)=>'amb'.indexOf(x[6])-'amb'.indexOf(y[6]));
+ $('#cnt').textContent=list.length+' di '+UC.length;
+ $('#grid').innerHTML=list.map(u=>`<article class="uc"><header><div><div class="cat">${u[0]}</div><h3>${u[1]}</h3><p class="ex">${u[2]}</p></div><span class="fit ${u[6]}">${FIT[u[6]]}</span></header>
+ <dl><div><dt>Oggi</dt><dd>${u[3]}</dd></div><div><dt>Perché è richiesto</dt><dd>${u[4]}</dd></div><div><dt>Con Snaproof</dt><dd class="sp">${u[7]}</dd></div></dl>
+ <div class="tags"><span>${u[5]==='Legge'?'Obbligo di legge':'Scelta dell’operatore'}</span><span class="${u[8]?'v':'n'}">${u[8]?'Verificato':'Da verificare'}</span></div></article>`).join('')||'<p class="soft">Nessun caso con questi filtri.</p>'}
+chips($('#fc'),cats.map(c=>[c,c]),()=>fc,v=>fc=v);
+chips($('#ff'),[['','Ogni spazio'],['a','Alto'],['m','Medio'],['b','Basso']],()=>ff,v=>ff=v);
+draw();
+}
+</script>
+</body>
+</html>

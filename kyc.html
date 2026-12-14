@@ -1,0 +1,1181 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Snaproof — onboarding bancario</title>
+<meta name="claude:search" content="Confronto affiancato su due telefoni tra un onboarding bancario a distanza di oggi, ricostruito da una sessione reale con i tempi misurati, e lo stesso passaggio con Snaproof, con tempi stimati. Due cronometri, le fasi di ciascun lato, una tabella con tempo, attese, tocchi, errori e riprese video, cosa riceve la banca nei due casi e un benchmark di mercato sui tempi di apertura di un conto con le fonti. Tema chiaro o scuro.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --page:#F6F6FB; --card:#FFFFFF; --line:#DDDCEC; --ink:#111827; --muted:#5B6072; --accent:#3D35C9; --accent-weak:#EFEEFB;
+  --k-user:#0B7A63; --k-wait:#C9851A; --k-error:#C7372C; --k-perm:#2F5DD0; --k-system:#8A929E;
+  --ph-bg:#0F1216; --ph-s1:#1A1F26; --ph-s2:#252B35; --ph-ink:#F3F5F7; --ph-muted:#A9B2BE;
+  --ph-accent:#6EE7C8; --ph-accent-ink:#04211B; --ph-ok:#3DDC84; --ph-err:#FF6B5E; --ph-warn:#F5B947;
+  --mono:"JetBrains Mono",ui-monospace,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
+  --s:1;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0;background:var(--page);color:var(--ink);font-family:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit}
+button:focus-visible{outline:3px solid #4C9EFF;outline-offset:2px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ---------- shell ---------- */
+.device-wrap{display:flex;flex-direction:column;align-items:center;gap:10px}
+.device-box{width:calc(406px * var(--s));height:calc(860px * var(--s));position:relative}
+.device{position:absolute;top:0;left:0;width:406px;height:860px;transform:scale(var(--s));transform-origin:top left;background:#05070A;border-radius:58px;padding:8px;box-shadow:0 30px 60px -24px rgba(15,18,22,.5),0 0 0 1px rgba(0,0,0,.6),inset 0 0 0 2px #2A2F36}
+.screen{position:relative;width:390px;height:844px;border-radius:50px;overflow:hidden;background:var(--ph-bg);color:var(--ph-ink);isolation:isolate}
+
+/* ---------- phone chrome ---------- */
+.statusbar{position:absolute;top:0;left:0;right:0;height:50px;display:flex;align-items:center;justify-content:space-between;padding:4px 28px 0 38px;font-size:15px;font-weight:600;z-index:30;pointer-events:none;color:#F3F5F7;font-variant-numeric:tabular-nums}
+.statusbar .icons{display:flex;gap:6px;align-items:center}
+.view{position:absolute;inset:0}
+.finger{position:absolute;left:0;top:0;width:46px;height:46px;border-radius:50%;background:rgba(255,255,255,.3);border:2px solid rgba(255,255,255,.9);pointer-events:none;z-index:40;opacity:0;transform:translate(-50%,-50%) scale(1.35);transition:opacity .15s,transform .25s}
+.finger.show{opacity:1;transform:translate(-50%,-50%) scale(.85)}
+.toast{position:absolute;left:50%;top:58px;transform:translateX(-50%);background:rgba(243,245,247,.96);color:#0F1216;font-size:13px;font-weight:600;padding:8px 14px;border-radius:999px;z-index:45;white-space:nowrap;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.show{opacity:1}
+
+/* ---------- generic screens ---------- */
+.scr{position:absolute;inset:0;display:flex;flex-direction:column;padding:56px 20px 26px}
+.navbtn{width:44px;height:44px;margin-left:-10px;display:grid;place-items:center;background:none;border:0;border-radius:12px;cursor:pointer;color:var(--ph-ink);flex:none}
+.h1{font-size:30px;line-height:1.12;font-weight:700;letter-spacing:-.02em;margin:8px 0 8px}
+.sub{font-size:15px;line-height:1.42;color:var(--ph-muted);margin:0}
+.spacer{flex:1}
+.cta{display:block;width:100%;min-height:52px;border-radius:14px;border:0;font-size:16px;font-weight:650;cursor:pointer;background:var(--ph-accent);color:var(--ph-accent-ink);transition:transform .15s,filter .15s;flex:none}
+.cta.sdk{background:#F3F5F7;color:#0F1216;border-radius:10px}
+.cta.ghost{background:transparent;color:var(--ph-ink);border:1px solid rgba(255,255,255,.34)}
+.cta + .cta{margin-top:10px}
+.cta.press,.shutter.press,.dialog button.press{transform:scale(.96);filter:brightness(.9)}
+.sdkfoot{margin-top:14px;display:flex;justify-content:center;align-items:center;gap:6px;font-size:12px;color:var(--ph-muted);flex:none}
+.optlist{margin-top:22px;background:var(--ph-s1);border-radius:16px;padding:6px}
+.opt{display:flex;align-items:center;gap:14px;width:100%;min-height:54px;padding:0 14px;background:none;border:0;border-radius:12px;cursor:pointer;text-align:left;font-size:16px}
+.radio{width:22px;height:22px;border-radius:50%;border:2px solid #77808C;display:grid;place-items:center;flex:none}
+.opt[aria-checked="true"] .radio{border-color:var(--ph-accent)}
+.opt[aria-checked="true"] .radio::after{content:"";width:10px;height:10px;border-radius:50%;background:var(--ph-accent)}
+.flag{width:18px;height:12px;border-radius:2px;background:linear-gradient(90deg,#1F9D55 33.3%,#F3F5F7 33.3% 66.6%,#D9443A 66.6%);flex:none}
+.illu{flex:1;display:grid;place-items:center}
+.checks{list-style:none;margin:0 0 18px;padding:4px 16px;background:var(--ph-s1);border-radius:16px}
+.checks li{display:flex;gap:12px;align-items:flex-start;padding:13px 0;font-size:15px;line-height:1.38}
+.checks li + li{border-top:1px solid var(--ph-line,rgba(255,255,255,.1))}
+.checks svg{flex:none;margin-top:1px}
+.dim{position:absolute;inset:0;background:rgba(0,0,0,.6);z-index:10}
+.dim.soft{background:rgba(0,0,0,.35)}
+.sheet{position:absolute;left:0;right:0;bottom:0;background:#1C2128;border-radius:26px 26px 0 0;padding:10px 20px 30px;z-index:11;text-align:center;animation:up .32s ease-out}
+.sheet .handle{width:40px;height:5px;border-radius:3px;background:#5A626D;margin:0 auto 18px}
+.sheet h2{font-size:20px;line-height:1.25;margin:0 0 10px}
+.sheet p{font-size:14.5px;line-height:1.48;color:#CBD2DA;margin:0 0 22px}
+.sheeticon{width:48px;height:48px;border-radius:50%;background:#F3F5F7;display:grid;place-items:center;margin:4px auto 14px}
+@keyframes up{from{transform:translateY(100%)}to{transform:none}}
+
+/* loader */
+.loader{position:absolute;inset:0;background:#000;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 30px}
+.spin{width:52px;height:52px;border-radius:50%;border:3px solid rgba(255,255,255,.14);border-top-color:#F3F5F7;animation:rot 1s linear infinite;margin-bottom:22px}
+.loader .lt{font-size:17px;font-weight:500;line-height:1.35}
+.loader .ls{font-size:15px;color:var(--ph-muted);margin-top:8px;min-height:44px;line-height:1.42}
+.loader .sdkfoot{position:absolute;bottom:34px;left:0;right:0}
+@keyframes rot{to{transform:rotate(360deg)}}
+
+/* camera */
+.cam{position:absolute;inset:0;background:repeating-linear-gradient(100deg,rgba(0,0,0,.07) 0 3px,transparent 3px 11px),linear-gradient(160deg,#7A5636,#9A7148 55%,#6E4C2E)}
+.cam .navbtn,.face .navbtn{position:absolute;top:56px;left:20px;z-index:6}
+.cardpos{position:absolute;left:50%;top:366px;width:300px;height:188px;margin:-94px 0 0 -150px;will-change:transform;filter:drop-shadow(0 8px 12px rgba(0,0,0,.35))}
+.cardpos svg{display:block;width:300px;height:188px}
+.frame{position:absolute;left:12px;right:12px;top:250px;height:232px;border-radius:20px;border:3px solid rgba(255,255,255,.38);box-shadow:0 0 0 1000px rgba(22,25,30,.86);transition:border-color .25s;z-index:2}
+.frame.locked{border-color:rgba(255,255,255,.85)}
+.frame.rec{border:4px solid #fff}
+.frame.ok{border:4px solid var(--ph-ok)}
+.blurfill{position:absolute;inset:0;border-radius:16px;-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);background:rgba(235,160,95,.38);display:grid;place-items:center}
+.okbadge{width:56px;height:56px;border-radius:50%;background:#CDF7DF;display:grid;place-items:center}
+.pill{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:rgba(20,23,28,.88);padding:10px 16px;border-radius:12px;font-size:15px;display:flex;gap:10px;align-items:center;white-space:nowrap}
+.minispin{width:16px;height:16px;border-radius:50%;border:2px solid rgba(255,255,255,.3);border-top-color:#fff;animation:rot .9s linear infinite}
+.recbar{position:absolute;left:24px;right:24px;top:494px;height:4px;border-radius:2px;background:rgba(255,255,255,.2);overflow:hidden;z-index:3}
+.recbar i{display:block;height:100%;width:calc(var(--p,0) * 100%);background:#fff}
+.camtext{position:absolute;left:20px;right:20px;top:512px;text-align:center;z-index:3}
+.camtext h2{font-size:21px;font-weight:600;margin:0 0 8px}
+.camtext p{font-size:15.5px;line-height:1.4;margin:0;color:#E5E9EE}
+.flip{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:13px;font-weight:650;margin-bottom:8px}
+.shutter{position:absolute;bottom:88px;left:50%;margin-left:-37px;width:74px;height:74px;border-radius:50%;border:4px solid #fff;background:transparent;cursor:pointer;display:grid;place-items:center;z-index:4;transition:transform .15s}
+.shutter::after{content:"";width:56px;height:56px;border-radius:50%;background:#fff}
+.errbanner{position:absolute;left:12px;right:12px;top:154px;background:#14171C;border:2px solid var(--ph-err);border-radius:12px;padding:12px 14px;display:flex;gap:12px;align-items:flex-start;font-size:14px;line-height:1.38;z-index:5}
+.errbanner b{display:block;font-size:15px;margin-bottom:3px}
+.errbanner svg{flex:none}
+.cam .sdkfoot,.face .sdkfoot{position:absolute;bottom:30px;left:0;right:0;z-index:4}
+
+/* review */
+.shot{position:relative;border-radius:16px;padding:16px;background:repeating-linear-gradient(100deg,rgba(0,0,0,.07) 0 3px,transparent 3px 11px),linear-gradient(160deg,#7A5636,#9A7148 55%,#6E4C2E)}
+.shot svg{display:block;width:100%;height:auto}
+.zoom{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);display:flex;align-items:center;gap:8px;background:rgba(15,18,22,.88);border:0;border-radius:10px;padding:8px 12px;min-height:44px;cursor:pointer;font-size:14px;color:#fff;white-space:nowrap}
+.revtext{font-size:15.5px;line-height:1.42;text-align:center;margin:18px 4px 18px}
+
+/* selfie intro / mic */
+.bul{margin:18px 0 0;padding:0 0 0 20px;font-size:16px;line-height:1.4}
+.bul li{margin:0 0 12px}
+.selfillu{margin-top:18px;border-radius:14px;overflow:hidden;align-self:center}
+.note{font-size:14px;line-height:1.42;text-align:center;color:#DCE1E7;margin:0 0 14px}
+
+/* system dialog */
+.dialog{position:absolute;left:50%;top:50%;width:272px;margin-left:-136px;transform:translateY(-50%);background:rgba(44,48,55,.97);border-radius:16px;text-align:center;z-index:12;overflow:hidden;box-shadow:0 20px 40px rgba(0,0,0,.45)}
+.dialog .dt{padding:18px 16px 14px}
+.dialog h3{margin:0 0 6px;font-size:17px;line-height:1.28}
+.dialog p{margin:0;font-size:13.5px;line-height:1.4;color:#D6DCE3}
+.dialog button{display:block;width:100%;min-height:46px;border:0;border-top:1px solid rgba(255,255,255,.16);background:transparent;color:#8CC2FF;font-size:17px;cursor:pointer}
+.dialog button.strong{font-weight:650}
+
+/* face */
+.face{position:absolute;inset:0;overflow:hidden}
+.room{position:absolute;inset:0;background:radial-gradient(120% 75% at 50% 28%,#4F555E,#272B31 58%,#15181C)}
+.facewrap{position:absolute;left:50%;top:84px;width:360px;height:780px;margin-left:-180px}
+.facewrap svg{display:block}
+.oval{position:absolute;left:50%;top:104px;width:296px;height:420px;margin-left:-148px;border-radius:50%;border:2px solid rgba(255,255,255,.55);box-shadow:0 0 0 1000px rgba(12,14,17,.58);z-index:2}
+.oval.dashed{border:4px dashed #fff}
+.oval.ok{border:4px solid var(--ph-ok)}
+.oval.dimin{background:rgba(12,14,17,.5)}
+.ovaltext{position:absolute;left:50%;top:104px;width:296px;height:420px;margin-left:-148px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 16px;gap:14px;z-index:3}
+.ovaltext .big{font-size:25px;line-height:1.22;font-weight:500}
+.ovaltext.tight .big{font-size:21px}
+.digits{font-size:46px;font-weight:650;letter-spacing:.03em;font-variant-numeric:tabular-nums;line-height:1}
+.ovcheck{position:absolute;left:50%;top:274px;margin-left:-28px;z-index:3}
+.facehint{position:absolute;left:24px;right:24px;top:556px;text-align:center;font-size:17px;line-height:1.38;margin:0;z-index:3}
+.face .bottom{position:absolute;left:20px;right:20px;bottom:66px;z-index:4}
+.meter{display:flex;gap:4px;height:26px;align-items:flex-end}
+.meter i{width:5px;height:100%;background:var(--ph-accent);border-radius:3px;transform-origin:bottom;animation:vu .9s ease-in-out infinite}
+.meter i:nth-child(2){animation-delay:.15s}.meter i:nth-child(3){animation-delay:.3s}.meter i:nth-child(4){animation-delay:.45s}.meter i:nth-child(5){animation-delay:.6s}
+@keyframes vu{0%,100%{transform:scaleY(.25)}50%{transform:scaleY(1)}}
+
+/* recorded */
+.recdone{display:flex;flex-direction:column;align-items:center;gap:18px;text-align:center;font-size:17px;font-weight:600}
+.bigdot{width:68px;height:68px;border-radius:50%;background:#F3F5F7;display:grid;place-items:center}
+
+/* home */
+.home{position:absolute;inset:0;background:linear-gradient(180deg,#123039 0%,#0F1216 48%);padding:58px 18px 24px}
+.hhead{display:flex;align-items:center;gap:12px}
+.avatar{width:42px;height:42px;border-radius:50%;background:#2C3B45;display:grid;place-items:center;font-weight:700;font-size:14px}
+.hi{font-size:18px;font-weight:700}
+.hs{font-size:13px;color:var(--ph-muted)}
+.acct{margin-top:26px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:20px;padding:18px}
+.al{font-size:13px;color:var(--ph-muted)}
+.bal{font-size:38px;font-weight:700;letter-spacing:-.02em;margin:6px 0 12px;font-variant-numeric:tabular-nums}
+.badge{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:650;color:#1C1300;background:var(--ph-warn);padding:5px 10px;border-radius:999px}
+.qa{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:18px}
+.qa button{min-height:66px;border-radius:14px;background:rgba(255,255,255,.06);border:0;color:#9099A5;font-size:13px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px}
+.act{margin-top:22px}
+.acth{font-size:15px;font-weight:650;margin-bottom:8px}
+.empty{font-size:14px;line-height:1.45;color:var(--ph-muted);margin:0;background:rgba(255,255,255,.04);border-radius:14px;padding:14px}
+
+/* ---------- panel ---------- */
+.tlwrap + .tlwrap{margin-top:10px}
+.tll{font-size:12px;font-weight:650;color:var(--muted);margin-bottom:4px}
+.tl{position:relative;display:flex;height:22px;border-radius:6px;overflow:hidden;background:#EEF0F3}
+.tl span{height:100%;background:var(--k);opacity:.3;box-shadow:inset -1px 0 0 #fff}
+.tl span.past{opacity:1}
+.playhead{position:absolute;top:0;bottom:0;width:3px;margin-left:-1px;background:var(--ink);border-radius:2px}
+.tlscale{display:flex;justify-content:space-between;font-size:11.5px;color:var(--muted);margin-top:4px;font-family:var(--mono)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:10px;font-size:12px;color:var(--muted)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{width:10px;height:10px;border-radius:3px;background:var(--k)}
+
+.paused .spin,.paused .minispin,.paused .meter i{animation-play-state:paused}
+
+@media (max-width:900px){
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition:none!important}
+}
+
+/* ---------- snaproof flow ---------- */
+.opt.tall{min-height:70px;align-items:center}
+.opt .ol{display:block}.opt .ol small{display:block;color:var(--ph-muted);font-size:13px;line-height:1.3;margin-top:2px}
+.opt .tag{margin-left:auto;font-size:11.5px;font-weight:700;color:var(--ph-accent-ink);background:var(--ph-accent);padding:3px 8px;border-radius:999px;flex:none}
+.attrs{list-style:none;margin:0 0 12px;padding:2px 14px;background:var(--ph-s1);border-radius:16px}
+.attrs li{display:flex;align-items:center;gap:10px;padding:9px 0;font-size:14px;line-height:1.3}
+.attrs li + li{border-top:1px solid rgba(255,255,255,.1)}
+.attrs .al2{color:var(--ph-muted);font-size:12.5px;display:block}
+.attrs .tick{margin-left:auto;flex:none;width:22px;height:22px;border-radius:50%;background:var(--ph-accent);color:var(--ph-accent-ink);display:grid;place-items:center;font-size:13px;font-weight:800}
+.attrs .tog{margin-left:auto;flex:none;width:46px;height:28px;border-radius:999px;border:0;background:var(--ph-accent);position:relative;cursor:pointer}
+.attrs .tog::after{content:"";position:absolute;top:3px;right:3px;width:22px;height:22px;border-radius:50%;background:#04211B}
+.fresh{font-size:12.5px;line-height:1.45;color:var(--ph-muted);background:var(--ph-s1);border-radius:12px;padding:9px 12px;margin:0 0 12px}
+.fresh b{color:var(--ph-ink);font-weight:650}
+.spc{position:absolute;inset:0;background:var(--ph-bg);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0 28px;text-align:center}
+.spc h2{font-size:20px;line-height:1.25;margin:18px 0 8px}
+.spc p{font-size:14.5px;line-height:1.45;color:var(--ph-muted);margin:0 0 18px}
+.spc .sdkfoot{position:absolute;bottom:34px;left:0;right:0}
+.spring{width:84px;height:84px;border-radius:50%;border:3px solid var(--ph-accent);display:grid;place-items:center;color:var(--ph-accent)}
+.spring.pulse{animation:sppulse 1.1s ease-in-out infinite}
+@keyframes sppulse{50%{box-shadow:0 0 0 12px rgba(110,231,200,.12)}}
+.evl{list-style:none;margin:0;padding:0;width:100%;text-align:left}
+.evl li{display:flex;gap:10px;align-items:center;padding:9px 12px;font-size:14px;line-height:1.3;background:var(--ph-s1);border-radius:12px;margin-bottom:8px;opacity:.35}
+.evl li.on{opacity:1}
+.evl li i{flex:none;width:20px;height:20px;border-radius:50%;border:2px solid var(--ph-muted);display:grid;place-items:center;font-style:normal;font-size:12px;font-weight:800;color:transparent}
+.evl li.on i{border-color:var(--ph-ok);background:var(--ph-ok);color:#04210F}
+.livepill{position:absolute;top:64px;left:50%;transform:translateX(-50%);z-index:4;background:rgba(0,0,0,.6);border-radius:999px;padding:7px 14px;font-size:13px;white-space:nowrap}
+.livebar{position:absolute;left:60px;right:60px;top:612px;height:5px;border-radius:3px;background:rgba(255,255,255,.2);z-index:3;overflow:hidden}
+.livebar i{display:block;height:100%;width:calc(var(--p,0)*100%);background:var(--ph-accent)}
+.badge.ok{background:var(--ph-ok);color:#04210F}
+
+/* ---------- Snaproof brand ---------- */
+.spmark{width:24px;height:24px;flex:none}
+.sp{--ph-bg:#08070F;--ph-s1:#141130;--ph-s2:#1B1740;--ph-ink:#F2F1FA;--ph-muted:#9E99C4;--ph-accent:#8E7BFF;--ph-accent-ink:#FFFFFF;--ph-ok:#33D6C8;background:#08070F;color:#F2F1FA}
+.sp.scr{background:radial-gradient(420px 320px at 0% 0%,rgba(61,53,201,.34),transparent 70%),radial-gradient(380px 300px at 100% 12%,rgba(61,53,201,.22),transparent 70%),#08070F}
+.sp .cta{background:#5B52E0;color:#fff;border-radius:100px}
+.sp .attrs,.sp .fresh,.sp .evl li{border:1px solid rgba(255,255,255,.09)}
+.sp .attrs .tick,.opt .tag{background:#33D6C8;color:#04211B}
+.sp .attrs .tog{background:#5B52E0}.sp .attrs .tog::after{background:#fff}
+.sp .spring{border-color:#8E7BFF;color:#8E7BFF}
+.sp .spring[data-ok]{border-color:#33D6C8;color:#33D6C8}
+.sp .room{background:radial-gradient(120% 75% at 50% 28%,#3A3770,#1B1740 58%,#08070F)}
+.sp .livebar i{background:#33D6C8}
+.sphead{display:flex;align-items:center;gap:8px;color:#fff;font-weight:700;font-size:17px;letter-spacing:-.02em;margin:0 0 18px}
+.sphead .spmark{width:22px;height:22px}
+.sphead small{margin-left:auto;font:500 10.5px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:#9E99C4}
+.spc .sphead{position:absolute;top:58px;left:20px;right:20px}
+.face .sphead{position:absolute;top:58px;left:20px;right:20px;z-index:5}
+.spfoot{color:#9E99C4}.spfoot .spmark{width:13px;height:13px;color:#8E7BFF}
+.sp .livepill{top:648px;border:1px solid rgba(255,255,255,.12)}
+
+/* ---------- harmonised tokens: dark default, light optional ---------- */
+:root{color-scheme:dark;--page:#08070F;--card:rgba(20,17,48,.6);--line:rgba(255,255,255,.1);--ink:#F2F1FA;--muted:#9E99C4;--accent:#8E7BFF;--accent-weak:rgba(142,123,255,.18);--soft:rgba(255,255,255,.05);--soft2:rgba(255,255,255,.09);--blob:rgba(61,53,201,.3);--cta:#5B52E0;
+ --k-user:#33D6C8;--k-wait:#F5B947;--k-error:#FF7B94;--k-perm:#8E7BFF;--k-system:#77739F}
+:root[data-theme=light]{color-scheme:light;--page:#F6F6FB;--card:#FFFFFF;--line:rgba(17,24,39,.12);--ink:#111827;--muted:#5B6072;--accent:#3D35C9;--accent-weak:#EFEEFB;--soft:#F3F3F9;--soft2:#E9E9F3;--blob:rgba(91,82,224,.10);--cta:#3D35C9;
+ --k-user:#0B7A63;--k-wait:#A86A00;--k-error:#C7372C;--k-perm:#3D35C9;--k-system:#6B7280}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(700px 520px at 6% -8%,var(--blob),transparent 70%),radial-gradient(620px 480px at 98% 10%,var(--blob),transparent 70%)}
+.tl{background:var(--soft2)}.tl span{box-shadow:inset -1px 0 0 var(--page);opacity:.45}.tl span.past{opacity:1}
+
+/* ---------- page layout, shared with the check-in page ---------- */
+:root{--bg:var(--page);--mut:var(--muted);--acc:var(--accent);--hair:var(--line);--pr:#33D6C8;--btn:var(--cta);--faint:#77739F;--bg2:#0C0A18;--pan:#141130;--neg:#FF7B94}
+:root[data-theme=light]{--pr:#0B7F78;--faint:#6B7280;--bg2:#F3F3F9;--pan:#FFFFFF;--neg:#C8325A}
+body{overflow-x:clip}
+.device-label{display:none}
+.pg{font-size:16px;line-height:1.55}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
+.soft{color:var(--mut)}
+.eb{font:500 11px/1 var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--acc);margin:0 0 14px}
+.hero{padding:clamp(18px,2.6vw,34px) 0 0}
+.hero h1,.res h2{margin:0;font-weight:500;letter-spacing:-.025em;line-height:1.08;text-wrap:balance}
+.hero h1{font-size:clamp(28px,4vw,46px);max-width:22ch}
+.res h2{font-size:clamp(24px,3vw,36px);max-width:24ch}
+.hero p.l,.res p.l{font-size:clamp(15px,1.4vw,18px);font-weight:300;color:var(--mut);max-width:640px;margin:12px 0 0}
+.ctrl{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin:20px 0 0}
+.seg{display:inline-flex;border:1px solid var(--hair);border-radius:100px;padding:4px;background:var(--bg2)}
+.seg button{border:0;background:none;border-radius:100px;padding:0 16px;min-height:40px;font-weight:600;font-size:14px;color:var(--mut);cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--pan);color:var(--ink);box-shadow:inset 0 0 0 1px var(--acc)}
+.go{border:0;border-radius:100px;background:var(--btn);color:#fff;font-weight:700;min-height:48px;padding:0 26px;font-size:15px;cursor:pointer}
+.go.line{background:none;border:1px solid var(--hair);color:var(--ink);font-weight:600}
+.ctrl button:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.hintl{font-size:13px;color:var(--faint);margin:12px 0 0;max-width:900px}
+.race{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;padding:22px 0 0}
+.race.one{grid-template-columns:minmax(0,1fr)}
+.lane{border:1px solid var(--hair);border-radius:22px;background:var(--card);padding:18px;min-width:0}
+.lane.snp{border-color:var(--pr)}
+.lh{display:flex;align-items:flex-end;gap:12px;margin-bottom:14px}
+.lh h2{margin:0;font-size:15px;font-weight:600;letter-spacing:0;line-height:1.3;color:var(--mut)}
+.lane.snp .lh h2{color:var(--pr)}
+.lh .ck{font:700 clamp(34px,4.4vw,52px)/1 var(--mono);letter-spacing:-.03em;margin-top:6px;font-variant-numeric:tabular-nums}
+.lh .st{margin-left:auto;font:500 11px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;border:1px solid var(--hair);border-radius:100px;padding:7px 10px;color:var(--mut);white-space:nowrap}
+.lh .st.run{color:var(--ink);border-color:var(--acc)}.lh .st.end{color:var(--pr);border-color:var(--pr)}
+.rig{display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px;align-items:start}
+.race.one .rig{grid-template-columns:auto minmax(0,420px);justify-content:center}
+.cap{margin:0 0 14px;font:500 12px/1.4 var(--mono);letter-spacing:.04em;color:var(--faint);min-height:34px}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.steps li{display:flex;gap:10px;align-items:center;font-size:14px;color:var(--mut);line-height:1.3}
+.steps li i{flex:none;width:20px;height:20px;border-radius:50%;border:2px solid var(--faint);display:grid;place-items:center;font:700 11px/1 var(--mono);font-style:normal;color:transparent}
+.steps li.cur{color:var(--ink);font-weight:600}.steps li.cur i{border-color:var(--acc);box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 25%,transparent)}
+.steps li.ok{color:var(--ink)}.steps li.ok i{border-color:var(--pr);background:var(--pr);color:var(--bg)}
+.steps li span{margin-left:auto;font:500 12px/1 var(--mono);color:var(--faint);white-space:nowrap}
+.res{padding:22px 0 0}
+.res.gap{padding-top:clamp(40px,6vw,72px)}
+.verdict{border:1px solid var(--pr);border-radius:22px;background:var(--card);padding:20px 22px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 20px;margin-bottom:16px}
+.verdict b{display:block;font:700 clamp(28px,3.6vw,42px)/1.05 var(--mono);letter-spacing:-.03em;color:var(--pr)}
+.verdict span{font-size:14px;color:var(--mut)}
+.verdict.plain{border-color:var(--hair);margin:22px 0 16px}.verdict.plain b{color:var(--ink)}.verdict.plain .m b{color:var(--acc)}
+.tb{border:1px solid var(--hair);border-radius:22px;background:var(--card);padding:6px 20px;overflow-x:auto}
+.tb table{width:100%;border-collapse:collapse;font-size:15px}
+.tb th,.tb td{padding:12px 8px;text-align:right;border-top:1px solid var(--hair);white-space:nowrap}
+.tb tr:first-child th{border-top:0;font:500 11px/1.2 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--mut)}
+.tb th:first-child,.tb td:first-child{text-align:left;font-weight:500;color:var(--ink);white-space:normal}
+.tb td{font-family:var(--mono);font-weight:700;font-variant-numeric:tabular-nums}
+.tb td.s{color:var(--pr)}.tb td.d{color:var(--mut);font-weight:500}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:16px}
+.box{border:1px solid var(--hair);border-radius:22px;background:var(--card);padding:20px}
+.box.snp{border-color:var(--pr)}
+.box h3{margin:0 0 10px;font-size:13px;font-weight:500;font-family:var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--mut)}
+.box.snp h3{color:var(--pr)}
+.box ul{margin:0;padding:0;list-style:none;display:grid;gap:8px;font-size:15px}
+.box li{display:flex;gap:10px}.box li::before{content:"–";color:var(--faint);flex:none}
+.box.snp li::before{content:"✓";color:var(--pr);font-weight:800}
+.box.wide{margin-top:16px}
+.same{margin:16px 0 0;border:1px dashed var(--hair);border-radius:22px;padding:16px 20px;font-size:15px;color:var(--mut)}
+.same b{color:var(--ink);font-weight:600}
+.pnote{font-size:13px;color:var(--faint);margin:14px 0 0;max-width:900px}
+.bm{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px;margin-top:6px}
+.bm article{border:1px solid var(--hair);border-radius:22px;background:var(--card);padding:18px;display:flex;flex-direction:column;gap:6px}
+.bm article.m{border-color:var(--acc)}.bm article.s{border-color:var(--pr)}
+.bm .v{font:700 26px/1.1 var(--mono);letter-spacing:-.02em;color:var(--ink)}
+.bm article.m .v{color:var(--acc)}.bm article.s .v{color:var(--pr)}
+.bm h3{margin:0;font-size:15px;font-weight:600;line-height:1.3;letter-spacing:0}
+.bm p{margin:0;font-size:14px;color:var(--mut);line-height:1.45}
+.bm .src{margin-top:auto;padding-top:8px;font-size:12.5px;color:var(--faint);line-height:1.4}
+.bm .tg{align-self:flex-start;font:500 10.5px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;border:1px solid var(--hair);border-radius:100px;padding:5px 8px;color:var(--mut)}
+.bmh{font:500 11px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--mut);margin:26px 0 12px}
+footer.pf{border-top:1px solid var(--hair);padding:22px max(4vw,16px) 36px;color:var(--faint);font-size:13px;margin-top:30px}
+.turn{position:absolute;top:296px;z-index:4;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:rgba(0,0,0,.5);border:1.5px solid rgba(255,255,255,.35);color:#fff;font-size:17px;opacity:.45;transition:opacity .2s,border-color .2s,color .2s}
+.turn.l{left:6px}.turn.r{right:6px}
+.turn.on{opacity:1;border-color:#8E7BFF;color:#fff;box-shadow:0 0 0 5px rgba(142,123,255,.25)}
+.turn.ok{opacity:1;border-color:#33D6C8;color:#33D6C8}
+.facewrap{transition:transform .7s ease;transform-origin:50% 34%}
+@media(max-width:1100px){.rig,.race.one .rig{grid-template-columns:minmax(0,1fr);justify-items:center;gap:12px}.side{width:100%}.cap{text-align:center;margin:0 0 10px}}
+@media(max-width:900px){.race{gap:10px}.lane{padding:10px;border-radius:16px}.lh{flex-wrap:wrap;gap:6px}.lh .st{margin-left:0}.lh h2{font-size:13px}.steps li{font-size:12.5px;gap:7px;align-items:flex-start}.steps li span{display:none}.cap{font-size:10.5px}}
+@media(max-width:700px){.two,.verdict{grid-template-columns:minmax(0,1fr)}.lh h2{min-height:2.6em}.ctrl [data-seg=mode]{display:none}.seg button{padding:0 13px}}
+</style>
+<style>.emb body{padding-top:var(--sp-pad,64px)}.emb [id]{scroll-margin-top:calc(var(--sp-pad,64px) + 12px)}</style>
+<script>(function(){var d=document.documentElement;if(!d.dataset.theme)d.dataset.theme="dark";if(window.parent!==window){d.classList.add("emb");
+addEventListener("message",function(e){var m=e.data||{},t=m.spTheme;if(t==="dark"||t==="light")d.dataset.theme=t;if(typeof m.spPad==="number")d.style.setProperty("--sp-pad",m.spPad+"px")});
+var ly=0;addEventListener("scroll",function(){var y=Math.max(0,window.scrollY||0);if(Math.abs(y-ly)<8&&y>24)return;var up=y<ly||y<=24;ly=y;try{parent.postMessage({spBar:up?1:0},"*")}catch(e){}},{passive:true});
+try{parent.postMessage({spReady:1},"*")}catch(e){}}})()</script>
+</head>
+<body>
+<section class="hero pg"><div class="wrap">
+<p class="eb">Onboarding bancario · confronto affiancato</p>
+<h1>Stesso onboarding, due modi<span class="soft">, in contemporanea.</span></h1>
+<p class="l">A sinistra la verifica d'identità di oggi, ricostruita da una sessione reale con i tempi misurati. A destra lo stesso passaggio con Snaproof, con tempi stimati. Partono insieme.</p>
+<div class="ctrl" id="ctrl">
+<div class="seg" data-seg="view" role="group" aria-label="Vista"><button data-v="race">Confronto</button><button data-v="single">Solo oggi</button><button data-v="snaproof">Solo snaproof</button></div>
+<div class="seg" data-seg="speed" role="group" aria-label="Velocità"><button data-v="1">1×</button><button data-v="2">2×</button><button data-v="5">5×</button><button data-v="10">10×</button></div>
+<div class="seg" data-seg="mode" role="group" aria-label="Avanzamento"><button data-v="auto">Automatico</button><button data-v="guided">Manuale</button></div>
+<button class="go" data-play aria-pressed="false">Avvia il confronto</button><button class="go line" data-reset>Reset</button>
+</div>
+<p class="hintl" id="hint" hidden>Avanzamento manuale: i pulsanti si premono dentro il telefono. Attese, caricamenti ed errori durano comunque i tempi misurati.</p>
+</div></section>
+<section><div class="wrap"><div class="race" id="phones" aria-label="Telefoni simulati"></div></div></section>
+<section class="res pg"><div class="wrap">
+<div class="verdict" id="vd" hidden aria-live="polite"></div>
+<div id="panel"></div>
+</div></section>
+<section class="res gap pg" id="benchmark"><div class="wrap">
+<p class="eb">Benchmark di mercato</p>
+<h2>Quanto dura oggi un onboarding<span class="soft">.</span></h2>
+<p class="l">Tempi pubblicati per l'apertura di un conto, accanto alla sessione misurata. Per ogni dato: cosa misura, fonte e tipo di dato.</p>
+<div class="verdict plain">
+<div><b>&lt; 5 min</b><span>riferimento di settore per aprire un conto da privato</span></div>
+<div class="m"><b>06:56</b><span>sessione misurata: sola verifica d'identità, esito in attesa</span></div>
+<div><b>18:53</b><span>tempo medio dopo cui un consumatore europeo abbandona</span></div>
+</div>
+<p class="bmh">Sola verifica d'identità</p>
+<div class="bm" id="bm1"></div>
+<p class="bmh">Apertura del conto, tempo attivo del cliente</p>
+<div class="bm" id="bm2"></div>
+<p class="bmh">Attese e abbandono</p>
+<div class="bm" id="bm3"></div>
+<p class="pnote">I dati misurano cose diverse e in gran parte vengono da fornitori del settore o da guide editoriali: non è stato trovato un rilevamento pubblico e indipendente, al cronometro, dell'onboarding delle banche europee. Il termine di confronto per la stima Snaproof è la sola verifica d'identità, non l'intera apertura del conto, che comprende anche dati anagrafici, questionari e contratto. Stato al 14 dicembre 2026.</p>
+</div></section>
+<footer class="pf pg">Snaproof · Onboarding bancario · dicembre 2026</footer>
+
+<script>
+(function(){
+'use strict';
+
+/* =========================================================
+   CONFIG
+   ========================================================= */
+var RM = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+
+var KIND = {
+  user:       {label:'Azione utente', c:'var(--k-user)'},
+  wait:       {label:'Attesa',        c:'var(--k-wait)'},
+  error:      {label:'Errore',        c:'var(--k-error)'},
+  permission: {label:'Permesso',      c:'var(--k-perm)'},
+  consent:    {label:'Consenso',      c:'var(--k-perm)'},
+  system:     {label:'Sistema',       c:'var(--k-system)'}
+};
+
+var MSG = {
+  m1: "Si prega di attendere un po' di più per il completamento del compito.",
+  m2: "Il compito è ancora in esecuzione, la tua pazienza è apprezzata."
+};
+
+/* ---------- icons (inline SVG, stroke) ---------- */
+var ICON = {
+  back:'<svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  close:'<svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>',
+  shield:'<svg width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 5-3.2 8.6-7 10-3.8-1.4-7-5-7-10V6z" fill="none" stroke="currentColor" stroke-width="2"/></svg>',
+  calendar:'<svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="3" fill="none" stroke="#F3F5F7" stroke-width="2"/><path d="M8 3v4M16 3v4M3.5 10h17" stroke="#F3F5F7" stroke-width="2" stroke-linecap="round"/><path d="M9 15l2 2 4-4" fill="none" stroke="#6EE7C8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  bulb:'<svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.6 10.8c.7.6 1.1 1.3 1.1 2.2h5c0-.9.4-1.6 1.1-2.2A6 6 0 0 0 12 3z" fill="none" stroke="#F3F5F7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  alert:'<svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#FF6B5E"/><path d="M12 7v6" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/><circle cx="12" cy="16.6" r="1.4" fill="#fff"/></svg>',
+  checkGreen:'<svg width="30" height="30" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#1E9E5A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  flip:'<svg width="40" height="26" viewBox="0 0 40 26" aria-hidden="true"><ellipse cx="20" cy="12" rx="17" ry="8" fill="none" stroke="#fff" stroke-width="2"/><path d="M9 18l-3 2 3 3" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  zoom:'<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/></svg>',
+  play:'<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z" fill="currentColor"/></svg>',
+  pause:'<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="4.5" width="4" height="15" rx="1" fill="currentColor"/><rect x="14" y="4.5" width="4" height="15" rx="1" fill="currentColor"/></svg>',
+  reset:'<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v5h5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  playDark:'<svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="#0F1216"/></svg>',
+  clockBig:'<svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="#0F1216" stroke-width="2.4"/><path d="M12 7v5h-4" fill="none" stroke="#0F1216" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  clockSmall:'<svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="#1C1300" stroke-width="2.6"/><path d="M12 7v5h-4" fill="none" stroke="#1C1300" stroke-width="2.6" stroke-linecap="round"/></svg>',
+  plus:'<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>',
+  send:'<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  card:'<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 10.5h18" stroke="currentColor" stroke-width="2"/></svg>',
+  signal:'<svg width="34" height="12" viewBox="0 0 34 12" aria-hidden="true"><rect x="0" y="8" width="3" height="4" rx="1" fill="#F3F5F7"/><rect x="5" y="5" width="3" height="7" rx="1" fill="#F3F5F7"/><rect x="10" y="2" width="3" height="10" rx="1" fill="#F3F5F7" opacity=".45"/><rect x="15" y="0" width="3" height="12" rx="1" fill="#F3F5F7" opacity=".45"/><text x="21" y="10.5" font-size="10" font-weight="700" fill="#F3F5F7" font-family="system-ui,Arial">5G</text></svg>',
+  battery:'<svg width="26" height="12" viewBox="0 0 26 12" aria-hidden="true"><rect x=".5" y=".5" width="22" height="11" rx="3" fill="none" stroke="#F3F5F7" opacity=".55"/><rect x="2.5" y="2.5" width="6" height="7" rx="1.5" fill="#F3F5F7"/><rect x="23.5" y="4" width="2" height="4" rx="1" fill="#F3F5F7" opacity=".55"/></svg>'
+};
+var SDK_FOOT = '<div class="sdkfoot">' + ICON.shield + '<span>Verifica identità · SDK di terze parti</span></div>';
+
+/* ---------- illustrations ---------- */
+var UID = 0; function uid(){ return ++UID; }
+
+function cardSVG(side){
+  var id = 'c' + uid();
+  var guil = '';
+  for (var i = 0; i < 8; i++) {
+    var y = 40 + i * 21;
+    guil += '<path d="M0 ' + y + ' C 60 ' + (y - 12) + ', 120 ' + (y + 12) + ', 180 ' + y + ' S 300 ' + (y - 12) + ', 320 ' + y + '" fill="none" stroke="#C3D1DA" stroke-width="1"/>';
+  }
+  var head = '<defs><linearGradient id="' + id + 'g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#EEF3F6"/><stop offset="1" stop-color="#D4E0E8"/></linearGradient><clipPath id="' + id + 'k"><rect width="320" height="200" rx="14"/></clipPath></defs>';
+  var wm = '<text x="160" y="118" transform="rotate(-15 160 110)" font-size="40" font-weight="800" fill="#C7372C" fill-opacity=".17" text-anchor="middle" font-family="system-ui,Arial">FAC-SIMILE</text>';
+  var lab = function(x, y, t){ return '<text x="' + x + '" y="' + y + '" font-size="7.5" fill="#5A6B78" font-family="system-ui,Arial" letter-spacing=".4">' + t + '</text>'; };
+  var val = function(x, y, t){ return '<text x="' + x + '" y="' + y + '" font-size="12" font-weight="700" fill="#1E2B36" font-family="system-ui,Arial">' + t + '</text>'; };
+  if (side === 'front') {
+    return '<svg viewBox="0 0 320 200" role="img" aria-label="Documento d&apos;identità fac-simile, fronte">' + head +
+      '<g clip-path="url(#' + id + 'k)"><rect width="320" height="200" fill="url(#' + id + 'g)"/>' + guil +
+      '<rect width="320" height="34" fill="#34506A"/>' +
+      '<text x="16" y="22" font-size="11" font-weight="700" fill="#fff" font-family="system-ui,Arial" letter-spacing=".6">DOCUMENTO DI IDENTITÀ</text>' +
+      '<text x="304" y="22" font-size="8.5" fill="#D3E3EC" text-anchor="end" font-family="system-ui,Arial">FAC-SIMILE · NON VALIDO</text>' +
+      '<rect x="16" y="46" width="76" height="98" rx="6" fill="#C2CED7"/><circle cx="54" cy="82" r="17" fill="#93A4B2"/><path d="M24 144 C27 116 81 116 84 144Z" fill="#93A4B2"/>' +
+      lab(108, 56, 'COGNOME') + val(108, 70, 'ROSSI') + lab(108, 88, 'NOME') + val(108, 102, 'MARIO') +
+      lab(108, 120, 'DATA DI NASCITA') + val(108, 134, '01.01.1990') + lab(214, 120, 'SCADENZA') + val(214, 134, '01.01.2032') +
+      lab(108, 152, 'N. DOCUMENTO') + val(108, 166, 'XX0000000') +
+      '<rect x="16" y="154" width="76" height="30" rx="5" fill="#E5D9A8" opacity=".9"/><path d="M22 176 c8 -14 14 6 22 -6 s12 8 20 -4" fill="none" stroke="#7B6B3A" stroke-width="1.4"/>' +
+      wm + '</g><rect x=".5" y=".5" width="319" height="199" rx="14" fill="none" stroke="#AEBFCA"/></svg>';
+  }
+  var bars = '', x = 24, seed = [2,1,3,1,1,2,4,1,2,1,1,3,2,1,1,2,3,1,2,2,1,1,3,1,2,1,4,1,1,2,1,3,1,2,1,1,2,3,1,1,2,1,2,1,3,1,1,2,1,2];
+  for (var j = 0; j < seed.length && x < 296; j++) { if (j % 2 === 0) bars += '<rect x="' + x + '" y="44" width="' + seed[j] + '" height="40" fill="#22303B"/>'; x += seed[j] + 2; }
+  var mrz = ['IDXXXFAC0000000&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;', '9001011M3201012XXX&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;0', 'ROSSI&lt;&lt;MARIO&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;'];
+  var mz = '';
+  for (var m = 0; m < 3; m++) mz += '<text x="22" y="' + (138 + m * 17) + '" font-size="12.5" fill="#22303B" font-family="ui-monospace,Menlo,Consolas,monospace" letter-spacing="1.4">' + mrz[m] + '</text>';
+  return '<svg viewBox="0 0 320 200" role="img" aria-label="Documento d&apos;identità fac-simile, retro">' + head +
+    '<g clip-path="url(#' + id + 'k)"><rect width="320" height="200" fill="url(#' + id + 'g)"/>' + guil +
+    '<rect width="320" height="20" fill="#34506A"/>' +
+    lab(22, 100, 'INDIRIZZO DI RESIDENZA') + val(22, 114, 'VIA ESEMPIO 1 · CITTÀ') +
+    '<rect x="16" y="38" width="288" height="52" rx="4" fill="#fff" opacity=".75"/>' + bars +
+    '<rect x="12" y="122" width="296" height="62" rx="4" fill="#fff" opacity=".6"/>' + mz +
+    wm + '</g><rect x=".5" y=".5" width="319" height="199" rx="14" fill="none" stroke="#AEBFCA"/></svg>';
+}
+
+var SVG = {
+  idIcon:'<svg width="168" height="120" viewBox="0 0 168 120" aria-hidden="true"><rect x="6" y="10" width="156" height="100" rx="16" fill="#1A1F26" stroke="#6EE7C8" stroke-width="3"/><rect x="22" y="30" width="44" height="58" rx="8" fill="#6EE7C8"/><circle cx="44" cy="52" r="10" fill="#0F1216"/><path d="M28 88c2-14 30-14 32 0z" fill="#0F1216"/><rect x="80" y="36" width="64" height="8" rx="4" fill="#A9B2BE"/><rect x="80" y="54" width="48" height="8" rx="4" fill="#5C6570"/><rect x="80" y="72" width="56" height="8" rx="4" fill="#5C6570"/></svg>',
+  mic:'<svg width="110" height="120" viewBox="0 0 110 120" aria-hidden="true"><rect x="36" y="8" width="34" height="58" rx="17" fill="none" stroke="#6EE7C8" stroke-width="7"/><path d="M22 52a31 31 0 0 0 62 0M53 84v18M38 104h30" fill="none" stroke="#6EE7C8" stroke-width="7" stroke-linecap="round"/><circle cx="88" cy="94" r="15" fill="#3DDC84"/><path d="M81 94l5 5 9-10" fill="none" stroke="#06261A" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  selfie:'<svg width="272" height="152" viewBox="0 0 272 152" aria-hidden="true"><rect width="272" height="152" fill="#D9DEE4"/><rect x="0" y="118" width="272" height="34" fill="#C6CDD5"/><path d="M84 152v-28c0-24 18-38 46-38s46 14 46 38v28z" fill="#F3F5F7"/><circle cx="130" cy="56" r="24" fill="#B98A6A"/><path d="M106 54c0-18 12-28 26-28s24 10 24 26c-6-10-16-13-26-13s-18 5-24 15z" fill="#2E2620"/><path d="M170 98l22-30" stroke="#F3F5F7" stroke-width="14" stroke-linecap="round"/><rect x="186" y="42" width="18" height="32" rx="4" fill="#20262E"/><circle cx="195" cy="48" r="2" fill="#6EE7C8"/></svg>',
+  arrow:'<svg class="arrow" width="140" height="40" viewBox="0 0 140 40" aria-hidden="true"><rect x="6" y="16" width="104" height="8" rx="4" fill="rgba(255,255,255,.95)"/><rect data-fill x="6" y="16" width="0" height="8" rx="4" fill="#6EE7C8"/><path d="M104 6 L128 20 L104 34" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  face:'<svg width="360" height="780" viewBox="0 0 360 780" aria-hidden="true"><path d="M-10 780 L-10 560 C8 450 100 398 180 396 C260 398 352 450 370 560 L370 780Z" fill="#454D58"/><path d="M14 560 C40 470 108 416 180 414 C252 416 320 470 346 560" fill="none" stroke="#3A414B" stroke-width="8" stroke-dasharray="2 10"/><rect x="148" y="320" width="64" height="88" rx="24" fill="#AE7D5C"/>' +
+        '<g data-head><ellipse cx="86" cy="240" rx="14" ry="26" fill="#B5845F"/><ellipse cx="274" cy="240" rx="14" ry="26" fill="#B5845F"/><ellipse cx="180" cy="232" rx="96" ry="122" fill="#C7966F"/><ellipse cx="160" cy="210" rx="60" ry="70" fill="#D3A37D" opacity=".55"/>' +
+        '<path d="M82 222 C76 128 128 92 184 94 C248 96 288 138 278 224 C264 166 236 146 180 146 C126 146 98 168 82 222Z" fill="#3A2A20"/>' +
+        '<g data-feat><path d="M128 208 q20 -11 40 0M192 208 q20 -11 40 0" stroke="#3A2A20" stroke-width="6" fill="none" stroke-linecap="round"/><ellipse cx="148" cy="234" rx="9" ry="6" fill="#2A211C"/><ellipse cx="212" cy="234" rx="9" ry="6" fill="#2A211C"/><path d="M180 244 q-10 34 -2 44 q8 4 14 -2" stroke="#8E5E42" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M152 304 q28 14 56 0" stroke="#7A4636" stroke-width="5" fill="none" stroke-linecap="round"/></g></g></svg>'
+};
+
+function esc(s){ return String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+function fmt(ms){ var t = Math.max(0, Math.floor(Math.round(ms) / 1000)); var m = Math.floor(t / 60), s = t % 60; return (m < 10 ? '0' : '') + m + ':' + (s < 10 ? '0' : '') + s; }
+function setText(el, v){ if (el && el.textContent !== String(v)) el.textContent = v; }
+function rand3(){ return [0,0,0].map(function(){ return Math.floor(Math.random() * 10); }); }
+
+/* =========================================================
+   FLOWS — data-driven. Phase 2: register FLOWS.snaproof via KYCDemo.registerFlow()
+   duration_ms = dwell time measured on the real session (1× speed).
+   advance: 'tap' waits for the CTA in Guided mode, 'auto' always advances on time.
+   ========================================================= */
+var FLOW_META = {
+  asis: {
+    label: 'Oggi · documento e video-selfie', short: 'Oggi',
+    deviceStart: 18 * 3600 + 42 * 60 + 59,           /* 18:42:59, first screenshot */
+    phases: [
+      {id:'p1', label:'Scelta documento e consenso'},
+      {id:'p2', label:'Documento · fronte'},
+      {id:'p3', label:'Documento · retro', sub:'1 errore: foto non chiara'},
+      {id:'p4', label:'Video-selfie e liveness', sub:'1 errore: volto fuori inquadratura'},
+      {id:'p5', label:'Invio e verifica asincrona'}
+    ],
+    doneText: 'Video inviati · esito in attesa',
+    outcome: 'In attesa — verifica asincrona. Il conto resta limitato; tempo all’esito non misurato.'
+  }
+};
+
+var INFO_TXT = {title:'Prima di continuare', copy:'Assicurati che il tuo documento soddisfi i criteri indicati di seguito.'};
+var FRONT_COPY = "Posiziona precisamente tutti i 4 angoli della PARTE ANTERIORE all'interno della cornice e rimuovi la copertina";
+var BACK_COPY = "Posiziona precisamente tutti i 4 angoli del RETRO all'interno della cornice e rimuovi la copertina";
+var REVIEW_COPY = 'Assicurati che la tua carta sia presente fisicamente e che tutti i dati siano chiari da leggere, senza sfocature o sgranature.';
+
+var FLOWS = {
+  asis: [
+    {id:'doc-choice', phase:'p1', screen:'choice', kind:'user', advance:'tap', duration_ms:6000, label:'Scelta del documento',
+     title:"Scegli il tuo documento d'identità", copy:"Scegli un documento per confermare la tua identità e il tuo stato di residenza nel paese: Italia. Non accettiamo scansioni.",
+     cta:'Continua', cta2:'Modifica cittadinanza', counts:{taps:2}, ref:'IMG_3716 · 18:42:59'},
+    {id:'before', phase:'p1', screen:'info', kind:'user', advance:'tap', duration_ms:15000, label:'Requisiti del documento',
+     title:INFO_TXT.title, copy:INFO_TXT.copy, cta:'Continua', counts:{taps:1}, ref:'IMG_3717 · 18:43:05'},
+    {id:'consent', phase:'p1', screen:'consent', kind:'consent', advance:'tap', duration_ms:28000, label:'Consenso al trattamento',
+     title:'Abbiamo bisogno della tua autorizzazione', copy:"Premendo «Accetta e continua» acconsenti al fatto che Nuvia utilizzi il tuo documento d'identità e un video della tua immagine per verificare la tua identità e che li conservi per adempiere agli obblighi di legge.",
+     cta:'Accetta e continua', counts:{taps:1, perms:1}, ref:'IMG_3718'},
+    {id:'sdk-load', phase:'p2', screen:'loader', kind:'wait', advance:'auto', duration_ms:9000, label:'Avvio SDK di verifica', title:'', ref:'IMG_3719 · 18:43:48'},
+    {id:'front-aim', phase:'p2', screen:'camera', mode:'aim', side:'front', kind:'user', advance:'tap', duration_ms:14000, label:'Inquadra il fronte',
+     title:'Parte anteriore carta', copy:FRONT_COPY, counts:{taps:1}, ref:'IMG_3720–3721 · 18:43:57'},
+    {id:'front-rec', phase:'p2', screen:'camera', mode:'rec', side:'front', kind:'system', advance:'auto', duration_ms:17000, label:'Video del fronte', counts:{captures:1}, ref:'IMG_3722'},
+    {id:'front-done', phase:'p2', screen:'camera', mode:'done', side:'front', kind:'system', advance:'auto', duration_ms:3000, label:'Fronte acquisito', ref:'IMG_3723 · 18:44:29'},
+    {id:'front-qc', phase:'p2', screen:'loader', kind:'wait', advance:'auto', duration_ms:27000, label:'Controllo qualità fronte',
+     title:"Controllo qualità dell'immagine…", escalate:true, ref:'IMG_3724–3726 · 18:44:31', note:'misurati ≥15 s'},
+    {id:'front-review', phase:'p2', screen:'review', side:'front', kind:'user', advance:'tap', duration_ms:13000, label:'Revisione del fronte',
+     copy:REVIEW_COPY, cta:'La mia carta è leggibile', cta2:'Scatta una nuova foto', counts:{taps:1}, ref:'IMG_3727'},
+    {id:'front-upload', phase:'p2', screen:'loader', kind:'wait', advance:'auto', duration_ms:20000, label:'Upload del fronte',
+     title:'Caricamento dei media in corso…', escalate:true, ref:'IMG_3728–3730 · 18:45:11', note:'misurati ≥14 s'},
+    {id:'back-aim', phase:'p3', screen:'camera', mode:'aim', side:'back', kind:'user', advance:'tap', duration_ms:6000, label:'Inquadra il retro',
+     title:'Retro del documento', copy:BACK_COPY, counts:{taps:1, captures:1}, ref:'—'},
+    {id:'back-error', phase:'p3', screen:'camera', mode:'error', side:'back', kind:'error', advance:'auto', duration_ms:10000, label:'Errore: foto non chiara',
+     title:'Retro del documento', copy:BACK_COPY, errTitle:'La foto non è chiara', errCopy:'Assicurati che non ci siano sfocature o luci troppo forti',
+     counts:{errors:1}, ref:'IMG_3731 · 18:45:42'},
+    {id:'back-aim2', phase:'p3', screen:'camera', mode:'aim', side:'back', from:.55, kind:'user', advance:'tap', duration_ms:2000, label:'Nuova inquadratura del retro',
+     title:'Retro del documento', copy:BACK_COPY, counts:{taps:1}, ref:'IMG_3732'},
+    {id:'back-rec', phase:'p3', screen:'camera', mode:'rec', side:'back', still:true, kind:'system', advance:'auto', duration_ms:5000, label:'Video del retro', counts:{captures:1}, ref:'IMG_3733'},
+    {id:'back-done', phase:'p3', screen:'camera', mode:'done', side:'back', kind:'system', advance:'auto', duration_ms:2000, label:'Retro acquisito', ref:'IMG_3734 · 18:45:55'},
+    {id:'back-qc', phase:'p3', screen:'loader', kind:'wait', advance:'auto', duration_ms:17000, label:'Controllo qualità retro',
+     title:"Controllo qualità dell'immagine…", escalate:true, ref:'IMG_3735–3737 · 18:45:56', note:'misurati ≥14 s'},
+    {id:'back-review', phase:'p3', screen:'review', side:'back', zoom:true, kind:'user', advance:'tap', duration_ms:8000, label:'Revisione del retro',
+     copy:REVIEW_COPY, cta:'La mia carta è leggibile', cta2:'Scatta una nuova foto', counts:{taps:1}, ref:'IMG_3738'},
+    {id:'back-upload', phase:'p3', screen:'loader', kind:'wait', advance:'auto', duration_ms:43000, label:'Upload del retro',
+     title:'Caricamento dei media in corso…', escalate:true, ref:'IMG_3739–3742 · 18:46:21', note:'misurati ≥35 s'},
+    {id:'selfie-intro', phase:'p4', screen:'selfieIntro', kind:'user', advance:'tap', duration_ms:32000, label:'Istruzioni video-selfie',
+     title:'Registra un breve video-selfie', copy:'Assicuriamoci che nessuno ti stia impersonando', cta:'Continua', counts:{taps:1}, ref:'IMG_3743–3744 · 18:47:09'},
+    {id:'mic', phase:'p4', screen:'mic', kind:'permission', advance:'tap', duration_ms:6000, label:'Pre-richiesta microfono',
+     title:"Consenti l'accesso al microfono", copy:'Consenti al microfono di registrare un video', cta:'Abilita microfono', counts:{taps:1}, ref:'IMG_3745 · 18:47:36'},
+    {id:'os-mic', phase:'p4', screen:'osDialog', kind:'permission', advance:'tap', duration_ms:5000, label:'Permesso di sistema (microfono)',
+     title:'«Nuvia» vorrebbe accedere al microfono', copy:"Nuvia richiede l'accesso al microfono per la verifica dell'identità e per fornire altre forme di supporto.",
+     cta:'Consenti', cta2:'Non consentire', counts:{taps:1, perms:1}, ref:'IMG_3746 · 18:47:42'},
+    {id:'face-pos', phase:'p4', screen:'face', mode:'position', okAt:.55, kind:'system', advance:'auto', duration_ms:3000, label:"Volto nell'ovale", ref:'IMG_3747 · 18:47:48'},
+    {id:'head-turn', phase:'p4', screen:'face', mode:'turn', kind:'user', advance:'auto', duration_ms:7000, label:'Liveness: gira la testa', ref:'IMG_3748–3749 · 18:47:50'},
+    {id:'turn-ok', phase:'p4', screen:'face', mode:'ok', kind:'user', advance:'tap', duration_ms:8000, label:'Liveness di movimento superata', cta:'Passo successivo', counts:{taps:1}, ref:'IMG_3750 · 18:47:57'},
+    {id:'digits-1', phase:'p4', screen:'face', mode:'digits', dig:0, ctaDelay:0, kind:'user', advance:'tap', duration_ms:5000, label:'Liveness vocale: leggi le cifre',
+     cta:'Termina registrazione', counts:{taps:1, captures:1}, ref:'IMG_3752 · 18:48:05'},
+    {id:'face-error', phase:'p4', screen:'face', mode:'error', kind:'error', advance:'tap', duration_ms:11000, label:'Errore: volto fuori inquadratura',
+     errTitle:'Riavvia la registrazione', errCopy:'Per completare questo passaggio devi inquadrare il tuo volto per tutto il tempo della registrazione.',
+     cta:'Riavvia', counts:{taps:1, errors:1}, ref:'IMG_3753 · 18:48:10'},
+    {id:'face-pos2', phase:'p4', screen:'face', mode:'position', kind:'system', advance:'auto', duration_ms:9000, label:'Riposiziona il volto', ref:'IMG_3754 · 18:48:23'},
+    {id:'digits-2', phase:'p4', screen:'face', mode:'digits', dig:1, ctaDelay:6000, kind:'user', advance:'tap', duration_ms:10000, label:'Liveness vocale: nuove cifre',
+     cta:'Termina registrazione', counts:{taps:1, captures:1}, ref:'IMG_3755–3756 · 18:48:31'},
+    {id:'recorded', phase:'p4', screen:'recorded', kind:'user', advance:'tap', duration_ms:10000, label:'Revisione e invio del video',
+     title:'Il tuo video è stato registrato', cta:'Invia video', cta2:'Registra di nuovo il video', counts:{taps:1}, markEnd:'submit', ref:'IMG_3757 · 18:48:41'},
+    {id:'final-upload', phase:'p5', screen:'loader', kind:'wait', advance:'auto', duration_ms:65000, label:'Upload finale',
+     title:'Caricamento dei media in corso…', escalate:true, ref:'IMG_3758 · 18:48:50', note:'include schermate non documentate'},
+    {id:'home', phase:'p5', screen:'home', kind:'system', advance:'auto', duration_ms:6000, label:'Rientro in app', markStart:'home', ref:'IMG_3764–3766 · 18:49:55'},
+    {id:'pending', phase:'p5', screen:'home', mode:'sheet', kind:'user', advance:'tap', duration_ms:6000, label:'Esito: verifica in corso', cta:'Ho capito', counts:{taps:1}, ref:'IMG_3768 · 18:50:30'}
+  ]
+};
+
+/* =========================================================
+   RENDERERS — one per screen type: html(runner, step) + optional update(runner, step, elapsedSim, viewEl)
+   ========================================================= */
+function backBtn(label){ return '<button class="navbtn" data-act="back" aria-label="' + (label || 'Indietro') + '">' + ICON.back + '</button>'; }
+function infoBody(){
+  return backBtn() + '<h2 class="h1">' + INFO_TXT.title + '</h2><p class="sub">' + INFO_TXT.copy + '</p>' +
+    '<div class="illu">' + SVG.idIcon + '</div>' +
+    '<ul class="checks"><li>' + ICON.calendar + '<span>Il documento è valido e non è scaduto.</span></li><li>' + ICON.bulb + '<span>Il tuo documento è chiaro e ben leggibile.</span></li></ul>';
+}
+function micBody(s){
+  return backBtn() + '<h2 class="h1">Consenti l’accesso al microfono</h2><p class="sub">Consenti al microfono di registrare un video</p>' +
+    '<div class="illu">' + SVG.mic + '</div>' +
+    '<p class="note">Se neghi l’accesso al microfono, non potrai girare video e completare il processo di verifica</p>';
+}
+function ease(p){ return 1 - Math.pow(1 - p, 3); }
+function placeCard(el, p){
+  if (!el) return;
+  var e = ease(Math.max(0, Math.min(1, p)));
+  el.style.transform = 'translate(' + ((1 - e) * 150).toFixed(1) + 'px,' + ((1 - e) * 175).toFixed(1) + 'px) rotate(' + ((1 - e) * 16).toFixed(2) + 'deg) scale(' + (0.92 + 0.08 * e).toFixed(3) + ')';
+}
+
+var R = {
+  choice: {
+    html: function(r, s){
+      return '<div class="scr">' + backBtn('Chiudi').replace(ICON.back, ICON.close) +
+        '<h2 class="h1">' + esc(s.title) + '</h2><p class="sub">' + esc(s.copy) + '</p>' +
+        '<div class="optlist" role="radiogroup" aria-label="Tipo di documento">' +
+        '<button class="opt" role="radio" aria-checked="false" data-act="radio"><span class="radio"></span><span class="flag" aria-hidden="true"></span>Passaporto</button>' +
+        '<button class="opt" role="radio" aria-checked="true" data-act="radio"><span class="radio"></span><span class="flag" aria-hidden="true"></span>Carta d’identità</button></div>' +
+        '<div class="spacer"></div><button class="cta" data-act="next" data-primary>' + esc(s.cta) + '</button><button class="cta ghost" data-act="alt">' + esc(s.cta2) + '</button></div>';
+    }
+  },
+  info: {
+    html: function(r, s){ return '<div class="scr">' + infoBody() + '<button class="cta" data-act="next" data-primary>' + esc(s.cta) + '</button></div>'; }
+  },
+  consent: {
+    html: function(r, s){
+      return '<div class="scr" aria-hidden="true" inert>' + infoBody() + '<button class="cta" tabindex="-1">Continua</button></div><div class="dim"></div>' +
+        '<div class="sheet" role="dialog" aria-label="' + esc(s.title) + '"><div class="handle"></div><h2>' + esc(s.title) + '</h2><p>' + esc(s.copy) + '</p>' +
+        '<button class="cta" data-act="next" data-primary>' + esc(s.cta) + '</button></div>';
+    }
+  },
+  loader: {
+    html: function(r, s){
+      return '<div class="loader"><div class="spin" aria-hidden="true"></div>' + (s.title ? '<div class="lt">' + esc(s.title) + '</div>' : '') + '<div class="ls" data-sub>' + esc(s.sub || '') + '</div>' + (s.foot || SDK_FOOT) + '</div>';
+    },
+    update: function(r, s, el, v){
+      if (!s.escalate) return;
+      var m = '';
+      if (el >= 4000 && el < 12000) m = MSG.m1;
+      else if (el >= 12000) m = (Math.floor((el - 12000) / 9000) % 2 === 0) ? MSG.m2 : MSG.m1;
+      setText(v.querySelector('[data-sub]'), m);
+    }
+  },
+  camera: {
+    html: function(r, s){
+      var frame = 'frame', inner = '', extra = '', text = '', card = true;
+      var heading = s.side === 'back'
+        ? '<div class="flip">' + ICON.flip + '<span>Retro del documento</span></div>'
+        : '<h2>' + esc(s.title) + '</h2>';
+      if (s.mode === 'aim') {
+        text = heading + '<p>' + esc(s.copy) + '</p>';
+        extra = '<button class="shutter" data-act="next" data-primary aria-label="Scatta"></button>';
+      } else if (s.mode === 'rec') {
+        frame += ' rec'; text = '<h2>Registrazione video</h2>';
+        inner = s.still ? '<div class="pill"><span class="minispin" aria-hidden="true"></span>Non muoverti</div>' : '';
+        extra = '<div class="recbar" aria-hidden="true"><i></i></div>';
+      } else if (s.mode === 'done') {
+        frame += ' ok'; text = '<h2>Registrazione completata</h2>';
+        inner = '<div class="blurfill"><span class="okbadge">' + ICON.checkGreen + '</span></div>';
+      } else if (s.mode === 'error') {
+        card = false; text = heading + '<p>' + esc(s.copy) + '</p>';
+        extra = '<div class="errbanner" role="alert">' + ICON.alert + '<div><b>' + esc(s.errTitle) + '</b>' + esc(s.errCopy) + '</div></div>' +
+                '<button class="shutter" data-act="none" aria-label="Scatta" tabindex="-1"></button>';
+      }
+      return '<div class="cam">' + backBtn() +
+        (card ? '<div class="cardpos" data-card>' + cardSVG(s.side) + '</div>' : '') +
+        '<div class="' + frame + '">' + inner + '</div>' + extra +
+        '<div class="camtext">' + text + '</div>' + SDK_FOOT + '</div>';
+    },
+    update: function(r, s, el, v){
+      if (s.mode === 'aim') {
+        var from = s.from || 0;
+        var p = RM ? 1 : Math.min(1, from + (1 - from) * el / (s.duration_ms * 0.72));
+        placeCard(v.querySelector('[data-card]'), p);
+        var f = v.querySelector('.frame'); if (f) f.classList.toggle('locked', p >= 1);
+      } else if (s.mode === 'rec') {
+        var b = v.querySelector('.recbar'); if (b) b.style.setProperty('--p', Math.min(1, el / s.duration_ms).toFixed(3));
+      }
+    }
+  },
+  review: {
+    html: function(r, s){
+      return '<div class="scr">' + backBtn() + '<div class="spacer"></div>' +
+        '<div class="shot">' + cardSVG(s.side) + (s.zoom ? '<button class="zoom" data-act="zoom">' + ICON.zoom + 'Ingrandisci l’immagine</button>' : '') + '</div>' +
+        '<p class="revtext">' + esc(s.copy) + '</p>' +
+        '<button class="cta sdk" data-act="next" data-primary>' + esc(s.cta) + '</button><button class="cta ghost" data-act="alt">' + esc(s.cta2) + '</button>' + SDK_FOOT + '</div>';
+    }
+  },
+  selfieIntro: {
+    html: function(r, s){
+      return '<div class="scr">' + backBtn() + '<h2 class="h1">' + esc(s.title) + '</h2><p class="sub">' + esc(s.copy) + '</p>' +
+        '<ul class="bul"><li>Completa le azioni in meno di 20 secondi</li><li>Parla a voce alta e muovi la testa</li></ul>' +
+        '<div class="selfillu">' + SVG.selfie + '</div><div class="spacer"></div>' +
+        '<button class="cta sdk" data-act="next" data-primary>' + esc(s.cta) + '</button>' + SDK_FOOT + '</div>';
+    }
+  },
+  mic: {
+    html: function(r, s){ return '<div class="scr">' + micBody(s) + '<button class="cta sdk" data-act="next" data-primary>' + esc(s.cta) + '</button>' + SDK_FOOT + '</div>'; }
+  },
+  osDialog: {
+    html: function(r, s){
+      return '<div class="scr" aria-hidden="true" inert>' + micBody(s) + '<button class="cta sdk" tabindex="-1">Abilita microfono</button>' + SDK_FOOT + '</div><div class="dim soft"></div>' +
+        '<div class="dialog" role="alertdialog" aria-label="' + esc(s.title) + '"><div class="dt"><h3>' + esc(s.title) + '</h3><p>' + esc(s.copy) + '</p></div>' +
+        '<button data-act="alt">' + esc(s.cta2) + '</button><button class="strong" data-act="next" data-primary>' + esc(s.cta) + '</button></div>';
+    }
+  },
+  face: {
+    html: function(r, s){
+      var oval = 'oval', over = '', hint = '', bottom = '', dialog = '';
+      if (s.mode === 'position') {
+        oval += ' dashed';
+        hint = '<p class="facehint" data-hint>Posiziona il viso all’interno dell’ovale per iniziare a registrare</p>';
+        over = '<span class="ovcheck okbadge" data-check hidden>' + ICON.checkGreen + '</span>';
+      } else if (s.mode === 'turn') {
+        oval += ' dimin';
+        over = '<div class="ovaltext"><span class="big">Guarda sopra la tua spalla destra</span>' + SVG.arrow + '<span class="big">poi guarda avanti</span></div>';
+      } else if (s.mode === 'ok') {
+        oval += ' ok';
+        over = '<span class="ovcheck okbadge">' + ICON.checkGreen + '</span>';
+        bottom = '<button class="cta sdk" data-act="next" data-primary>' + esc(s.cta) + '</button>';
+      } else if (s.mode === 'digits') {
+        oval += ' dimin';
+        var d = r.digits[s.dig || 0];
+        over = '<div class="ovaltext tight"><span class="big">Pronuncia ogni singola cifra ad alta voce</span><span class="digits" aria-label="Cifre ' + d.join(' ') + '">' + d.join(' - ') + '</span><span class="meter" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></div>';
+        bottom = '<button class="cta sdk" data-act="next" data-primary' + ((s.ctaDelay || 0) > 0 ? ' hidden' : '') + '>' + esc(s.cta) + '</button>';
+      } else if (s.mode === 'error') {
+        oval += ' dashed';
+        dialog = '<div class="dim soft"></div><div class="dialog" role="alertdialog" aria-label="' + esc(s.errTitle) + '"><div class="dt"><h3>' + esc(s.errTitle) + '</h3><p>' + esc(s.errCopy) + '</p></div><button class="strong" data-act="next" data-primary>' + esc(s.cta) + '</button></div>';
+      }
+      return '<div class="face"><div class="room"></div><div class="facewrap" data-face>' + SVG.face + '</div><div class="' + oval + '" data-oval></div>' +
+        over + hint + backBtn() + (bottom ? '<div class="bottom">' + bottom + '</div>' : '') + SDK_FOOT + dialog + '</div>';
+    },
+    update: function(r, s, el, v){
+      var feat = v.querySelector('[data-feat]'), headG = v.querySelector('[data-head]');
+      var a = 0;
+      if (s.mode === 'position' && s.okAt) {
+        var ok = el >= s.duration_ms * s.okAt;
+        var o = v.querySelector('[data-oval]'); o.classList.toggle('ok', ok); o.classList.toggle('dashed', !ok);
+        v.querySelector('[data-check]').hidden = !ok; v.querySelector('[data-hint]').hidden = ok;
+      } else if (s.mode === 'turn') {
+        var p = Math.min(1, el / s.duration_ms);
+        var fill = v.querySelector('[data-fill]'); if (fill) fill.setAttribute('width', (104 * Math.min(1, p / .55)).toFixed(1));
+        a = p < .55 ? p / .55 : Math.max(0, 1 - (p - .55) / .35);
+      } else if (s.mode === 'ok') {
+        a = .12;
+      } else if (s.mode === 'digits') {
+        var b = v.querySelector('[data-primary]'); if (b) b.hidden = el < (s.ctaDelay || 0);
+      } else if (s.mode === 'error') {
+        a = -.5;
+      }
+      if (RM) a = 0;
+      if (feat) feat.setAttribute('transform', 'translate(' + (a * 34).toFixed(1) + ' 0)');
+      if (headG) headG.setAttribute('transform', 'translate(' + (a * 10).toFixed(1) + ' 0)');
+    }
+  },
+  recorded: {
+    html: function(r, s){
+      return '<div class="scr">' + backBtn() + '<div class="spacer"></div><div class="recdone"><span class="bigdot">' + ICON.playDark + '</span><span>' + esc(s.title) + '</span></div><div class="spacer"></div>' +
+        '<button class="cta sdk" data-act="next" data-primary>' + esc(s.cta) + '</button><button class="cta ghost" data-act="alt">' + esc(s.cta2) + '</button>' + SDK_FOOT + '</div>';
+    }
+  },
+  home: {
+    html: function(r, s){
+      var sheet = s.mode === 'sheet'
+        ? '<div class="dim"></div><div class="sheet" role="dialog" aria-label="Verifica in corso"><div class="handle"></div><div class="sheeticon">' + ICON.clockBig + '</div>' +
+          '<h2>Stiamo già verificando i tuoi dati!</h2><p>Ti avviseremo non appena l’operazione sarà completata e potrai utilizzare il tuo conto a pieno titolo.</p>' +
+          '<button class="cta" data-act="next" data-primary>' + esc(s.cta) + '</button></div>'
+        : '';
+      var act = s.mode === 'active';
+      if (act) return '<div class="home"><div class="hhead"><span class="avatar" aria-hidden="true">MR</span><div><div class="hi">Ciao, Mario</div><div class="hs">Conto personale · Nuvia</div></div></div>' +
+        '<div class="acct"><div class="al">Conto Nuvia · EUR</div><div class="bal">0,00 €</div><span class="badge ok">Identità verificata · conto attivo</span>' +
+        '<div class="qa"><button data-act="alt">' + ICON.plus + 'Aggiungi</button><button data-act="alt">' + ICON.send + 'Invia</button><button data-act="alt">' + ICON.card + 'Carta</button></div></div>' +
+        '<div class="act"><div class="acth">Attività</div><p class="empty">Il conto è operativo. Nuvia ha accettato le evidenze ricevute da Snaproof.</p></div></div>';
+      return '<div class="home"' + (sheet ? ' aria-hidden="true" inert' : '') + '><div class="hhead"><span class="avatar" aria-hidden="true">MR</span><div><div class="hi">Ciao, Mario</div><div class="hs">Conto personale · Nuvia</div></div></div>' +
+        '<div class="acct"><div class="al">Conto Nuvia · EUR</div><div class="bal">0,00 €</div><span class="badge">' + ICON.clockSmall + 'Verifica identità in corso</span>' +
+        '<div class="qa"><button disabled>' + ICON.plus + 'Aggiungi</button><button disabled>' + ICON.send + 'Invia</button><button disabled>' + ICON.card + 'Carta</button></div></div>' +
+        '<div class="act"><div class="acth">Attività</div><p class="empty">Le funzioni del conto saranno disponibili al termine della verifica dell’identità.</p></div></div>' + sheet;
+    }
+  }
+};
+
+
+/* =========================================================
+   SNAPROOF FLOW — to-be. Durations are design estimates (est:true), not measurements.
+   Assumes one-time enrolment already done (NFC chip + liveness). ref = requirement addressed.
+   ========================================================= */
+var SP_MARK = '<svg class="spmark" viewBox="22.3 -4.3 214.9 215.3" aria-hidden="true"><path transform="matrix(.878817,-.477159,.477159,.878817,21.486626,15.316727)" d="M5.312893 75.921009C3.903826 75.921009 2.552472 76.48075 1.556111 77.47711 .559751 78.47347 0 79.82483 0 81.2339V121.0806C0 122.48967 .559751 123.84102 1.556111 124.83738 2.552472 125.83374 3.903826 126.39349 5.312893 126.39349H166.61603C168.0251 126.39349 169.37647 125.83374 170.37282 124.83738 171.36919 123.84102 171.92893 122.48967 171.92893 121.0806V81.2339C171.92893 79.82483 171.36919 78.47347 170.37282 77.47711 169.37647 76.48075 168.0251 75.921009 166.61603 75.921009H5.312893Z" fill="currentColor"/><path transform="matrix(.878817,-.477159,.477159,.878817,-9.608101,95.676898)" d="M5.312893 75.921009C3.903826 75.921009 2.552472 76.48075 1.556111 77.47711 .559751 78.47347 0 79.82483 0 81.2339V121.0806C0 122.48967 .559751 123.84102 1.556111 124.83738 2.552472 125.83374 3.903826 126.39349 5.312893 126.39349H166.61603C168.0251 126.39349 169.37647 125.83374 170.37282 124.83738 171.36919 123.84102 171.92893 122.48967 171.92893 121.0806V81.2339C171.92893 79.82483 171.36919 78.47347 170.37282 77.47711 169.37647 76.48075 168.0251 75.921009 166.61603 75.921009H5.312893Z" fill="currentColor"/></svg>';
+var SP_FOOT = '<div class="sdkfoot spfoot">' + SP_MARK + '<span>snaproof · prova d’identità sul dispositivo</span></div>';
+var SP_HEAD = '<div class="sphead">' + SP_MARK + '<span>snaproof</span><small>richiesta da Nuvia</small></div>';
+var SP_LOCK = '<svg width="34" height="34" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="9.5" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5" fill="none" stroke="currentColor" stroke-width="2"/></svg>';
+var SP_CHECK = '<svg width="38" height="38" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+FLOW_META.snaproof = {
+  label: 'Con snaproof', short: 'Snaproof',
+  deviceStart: 18 * 3600 + 42 * 60 + 59,
+  phases: [
+    {id:'s1', label:'Scelta del metodo e consenso', sub:'solo gli attributi richiesti dalla banca'},
+    {id:'s2', label:'Prova di presenza dal vivo', sub:'sblocco locale e ripresa con rotazione del volto'},
+    {id:'s3', label:'Evidenze e decisione della banca'}
+  ],
+  final: {screen:'home', mode:'active'},
+  doneText: 'Identità verificata · conto attivo',
+  outcome: 'Verificato nella stessa sessione, se la banca accetta il pacchetto di evidenze in automatico (ipotesi di progetto).',
+  outcomeShort: 'Verificato in sessione (ipotesi)'
+};
+FLOWS.snaproof = [
+  {id:'sp-method', phase:'s1', screen:'spMethod', kind:'user', advance:'tap', duration_ms:4000, est:true, label:'Scelta del metodo di verifica',
+   title:'Verifica la tua identità', copy:'Nuvia deve verificare chi sei prima di aprire il conto.', cta:'Continua', counts:{taps:1}, ref:'fallback al flusso standard sempre disponibile'},
+  {id:'sp-share', phase:'s1', screen:'spShare', kind:'consent', advance:'tap', duration_ms:8000, est:true, label:'Consenso e divulgazione selettiva',
+   title:'Nuvia chiede questi dati', copy:'Condividi solo ciò che serve. Nessuna foto del documento, nessun video salvato.', cta:'Condividi con Nuvia',
+   counts:{taps:2, perms:1}, ref:'AMLR art. 22 · conferma esplicita per il ritratto'},
+  {id:'sp-unlock', phase:'s2', screen:'spCheck', mode:'unlock', kind:'system', advance:'auto', duration_ms:2000, est:true, label:'Sblocco biometrico locale e firma',
+   title:'Sblocco biometrico del dispositivo', copy:'La chiave hardware del telefono firma la richiesta di Nuvia. Il dato biometrico non lascia il dispositivo.', ref:'legame utente-dispositivo · EBA Op. 2019 ¶25-26'},
+  {id:'sp-live', phase:'s2', screen:'spLive', kind:'user', advance:'auto', duration_ms:9000, est:true, label:'Ripresa dal vivo con rotazione del volto',
+   counts:{captures:1}, ref:'EBA GL ¶41 · ETSI 119 461 cl. 9.5.3'},
+  {id:'sp-evid', phase:'s3', screen:'spCheck', mode:'evidence', kind:'wait', advance:'auto', duration_ms:3000, est:true, label:'Invio del pacchetto di evidenze',
+   title:'Invio delle evidenze a Nuvia', ref:'marca temporale qualificata e sigillo · eIDAS artt. 35 e 41 · EBA GL ¶26'},
+  {id:'sp-decision', phase:'s3', screen:'loader', kind:'wait', advance:'auto', duration_ms:2000, est:true, label:'Decisione della banca',
+   title:'Nuvia sta valutando le evidenze…', sub:'La decisione resta alla banca.', foot:SP_FOOT, ref:'AMLR art. 18: decisione non esternalizzabile'}
+];
+var SP_ATTRS = [
+  ['Nome e cognome', 'Mario Rossi'], ['Data e luogo di nascita', '12/03/1988 · Milano'], ['Cittadinanza', 'Italiana'],
+  ['Residenza', 'Via Roma 1, Milano'], ['Documento', 'Dati del chip, firmati dallo Stato']
+];
+var SP_EVID = ['App e dispositivo attestati', 'Richiesta firmata con chiave hardware', 'Chip del documento autentico', 'Volto live uguale al ritratto del chip', 'Marca temporale qualificata e sigillo applicati'];
+R.spMethod = {
+  html: function(r, s){
+    return '<div class="scr">' + backBtn('Chiudi').replace(ICON.back, ICON.close) +
+      '<h2 class="h1">' + esc(s.title) + '</h2><p class="sub">' + esc(s.copy) + '</p>' +
+      '<div class="optlist" role="radiogroup" aria-label="Metodo di verifica">' +
+      '<button class="opt tall" role="radio" aria-checked="true" data-act="radio"><span class="radio"></span><span class="ol">Usa snaproof<small>Identità già verificata su questo telefono</small></span><span class="tag">Pochi secondi</span></button>' +
+      '<button class="opt tall" role="radio" aria-checked="false" data-act="radio"><span class="radio"></span><span class="ol">Procedura standard<small>Video del documento e video-selfie</small></span></button></div>' +
+      '<div class="spacer"></div><button class="cta" data-act="next" data-primary>' + esc(s.cta) + '</button>' + SP_FOOT + '</div>';
+  }
+};
+R.spShare = {
+  html: function(r, s){
+    return '<div class="scr sp">' + SP_HEAD + '<h2 class="h1">' + esc(s.title) + '</h2><p class="sub">' + esc(s.copy) + '</p>' +
+      '<ul class="attrs">' + SP_ATTRS.map(function(a){ return '<li><span>' + a[0] + '<span class="al2">' + a[1] + '</span></span><span class="tick" aria-hidden="true">✓</span></li>'; }).join('') +
+      '<li><span>Ritratto dal chip<span class="al2">Serve la tua conferma esplicita</span></span><button class="tog" data-act="none" role="switch" aria-checked="true" aria-label="Condividi il ritratto"></button></li></ul>' +
+      '<p class="fresh"><b>Freschezza.</b> Documento letto via NFC il 03/11/2026, valido fino al 2034. Riferimento del volto acquisito 39 giorni fa.</p>' +
+      '<div class="spacer"></div><button class="cta" data-act="next" data-primary>' + esc(s.cta) + '</button>' + SP_FOOT + '</div>';
+  }
+};
+R.spCheck = {
+  html: function(r, s){
+    if (s.mode === 'unlock') return '<div class="spc sp">' + SP_HEAD + '<div class="spring pulse" data-ring>' + SP_LOCK + '</div><h2>' + esc(s.title) + '</h2><p>' + esc(s.copy) + '</p>' + SP_FOOT + '</div>';
+    return '<div class="spc sp">' + SP_HEAD + '<h2 style="margin-top:0">' + esc(s.title) + '</h2><p>Nessun dato inviato oltre a quelli che hai approvato.</p><ul class="evl">' +
+      SP_EVID.map(function(t){ return '<li><i>✓</i><span>' + t + '</span></li>'; }).join('') + '</ul>' + SP_FOOT + '</div>';
+  },
+  update: function(r, s, el, v){
+    var p = el / s.duration_ms;
+    if (s.mode === 'unlock') {
+      var ring = v.querySelector('[data-ring]');
+      if (ring && p >= .6 && !ring.dataset.ok) { ring.dataset.ok = '1'; ring.classList.remove('pulse'); ring.innerHTML = SP_CHECK; }
+      return;
+    }
+    var lis = v.querySelectorAll('.evl li');
+    for (var i = 0; i < lis.length; i++) lis[i].classList.toggle('on', p >= (i + 1) / (lis.length + .5));
+  }
+};
+R.spLive = {
+  html: function(r, s){
+    return '<div class="face sp">' + SP_HEAD + '<div class="room"></div><div class="facewrap" data-face>' + SVG.face + '</div><div class="oval dashed" data-oval></div>' +
+      '<span class="turn l" data-tl aria-hidden="true">←</span><span class="turn r" data-tr aria-hidden="true">→</span>' +
+      '<div class="livepill">Ripresa dal vivo · confronto con il ritratto del chip</div>' +
+      '<span class="ovcheck okbadge" data-check hidden>' + ICON.checkGreen + '</span>' +
+      '<p class="facehint" data-hint>Guarda dritto verso lo schermo</p><div class="livebar" aria-hidden="true"><i></i></div>' + SP_FOOT + '</div>';
+  },
+  update: function(r, s, el, v){
+    var p = Math.min(1, el / (s.duration_ms * .89)), ok = p >= 1;
+    var ph = p < .16 ? 0 : p < .46 ? 1 : p < .76 ? 2 : p < 1 ? 3 : 4;
+    var o = v.querySelector('[data-oval]'); o.classList.toggle('ok', ok); o.classList.toggle('dashed', !ok);
+    v.querySelector('[data-check]').hidden = !ok;
+    var f = v.querySelector('[data-face]');
+    f.style.transform = ph === 1 ? 'perspective(900px) rotateY(-26deg) translateX(-10px)' : ph === 2 ? 'perspective(900px) rotateY(26deg) translateX(10px)' : 'none';
+    var l = v.querySelector('[data-tl]'), rr = v.querySelector('[data-tr]');
+    l.className = 'turn l' + (ph === 1 ? ' on' : ph > 1 ? ' ok' : ''); rr.className = 'turn r' + (ph === 2 ? ' on' : ph > 2 ? ' ok' : '');
+    if (ph > 1) setText(l, '✓'); if (ph > 2) setText(rr, '✓');
+    setText(v.querySelector('[data-hint]'), ['Guarda dritto verso lo schermo', 'Gira lentamente il volto a sinistra', 'Ora gira il volto a destra', 'Torna al centro', 'Presenza confermata'][ph]);
+    v.querySelector('.livebar').style.setProperty('--p', p.toFixed(3));
+  }
+};
+
+/* =========================================================
+   RUNNER — one phone, one flow, its own simulated clock and counters
+   ========================================================= */
+function Runner(key, mount){
+  this.key = key; this.steps = FLOWS[key]; this.meta = FLOW_META[key] || {label:key, phases:[], deviceStart:0};
+  this.total = 0; this.starts = [];
+  for (var i = 0; i < this.steps.length; i++) { this.starts.push(this.total); this.total += this.steps[i].duration_ms; }
+  mount.innerHTML = '<div class="device-box"><div class="device"><div class="screen">' +
+    '<div class="statusbar" aria-hidden="true"><span data-time>18:42</span><span class="icons">' + ICON.signal + ICON.battery + '</span></div>' +
+    '<div class="view"></div><div class="finger" aria-hidden="true"></div><div class="toast" role="status"></div><p class="sr" aria-live="polite" data-live></p>' +
+    '</div></div></div><div class="device-label">' + esc(this.meta.label) + '</div>';
+  this.screen = mount.querySelector('.screen');
+  this.view = mount.querySelector('.view');
+  this.timeEl = mount.querySelector('[data-time]');
+  this.fingerEl = mount.querySelector('.finger');
+  this.toastEl = mount.querySelector('.toast');
+  this.liveEl = mount.querySelector('[data-live]');
+  var self = this;
+  this.view.addEventListener('click', function(e){ self.onClick(e); });
+  this.reset();
+}
+Runner.prototype.reset = function(){
+  this.t = 0; this.waitMs = 0; this.done = false; this.marks = {};
+  this.c = {screens:0, taps:0, errors:0, perms:0, captures:0};
+  this.digits = [rand3(), rand3()];
+  this.enter(0);
+};
+Runner.prototype.enter = function(i){
+  this.i = i; this.stepStart = this.t;
+  var s = this.steps[i];
+  this.c.screens++;
+  if (s.counts && s.counts.errors) this.c.errors += s.counts.errors;
+  if (s.markStart) this.marks[s.markStart] = this.t;
+  this.render();
+  this.liveEl.textContent = 'Passo ' + (i + 1) + ' di ' + this.steps.length + ': ' + (s.label || s.title || '');
+};
+Runner.prototype.render = function(){
+  var s = this.steps[this.i];
+  this.view.innerHTML = R[s.screen].html(this, s);
+  this.cueOn = false; this.fingerEl.classList.remove('show');
+  this.update();
+};
+Runner.prototype.complete = function(){
+  var s = this.steps[this.i], k = s.counts || {};
+  this.c.taps += k.taps || 0; this.c.captures += k.captures || 0; this.c.perms += k.perms || 0;
+  if (s.markEnd) this.marks[s.markEnd] = this.t;
+  if (this.i < this.steps.length - 1) this.enter(this.i + 1); else this.finish();
+};
+Runner.prototype.finish = function(){
+  this.done = true; this.marks.end = this.t;
+  var fm = this.meta.final || {screen:'home', mode:'final'}; this.view.innerHTML = R[fm.screen].html(this, fm);
+  this.fingerEl.classList.remove('show');
+  this.liveEl.textContent = 'Simulazione conclusa. ' + (this.meta.doneText || 'Verifica ancora in attesa.');
+  Director.onFinish(this);
+};
+Runner.prototype.elapsed = function(){ return this.t - this.stepStart; };
+Runner.prototype.advanceTime = function(d){ this.t += d; if (this.steps[this.i].kind === 'wait') this.waitMs += d; };
+Runner.prototype.tick = function(dt){
+  var guard = 0;
+  while (dt > 0 && !this.done && guard++ < 100) {
+    var s = this.steps[this.i];
+    var auto = Director.mode === 'auto' || s.advance === 'auto';
+    if (auto) {
+      var left = s.duration_ms - this.elapsed();
+      if (dt >= left) { this.advanceTime(Math.max(0, left)); dt -= Math.max(0, left); this.complete(); continue; }
+    }
+    this.advanceTime(dt); dt = 0;
+  }
+  this.update();
+};
+Runner.prototype.update = function(){
+  if (this.done) { this.statusTime(); return; }
+  var s = this.steps[this.i], el = this.elapsed();
+  var u = R[s.screen].update; if (u) u(this, s, el, this.view);
+  if (Director.mode === 'auto' && s.advance === 'tap' && el >= s.duration_ms - 520) { if (!this.cueOn) { this.cueOn = true; this.showCue(); } }
+  this.statusTime();
+};
+Runner.prototype.statusTime = function(){
+  var sec = (this.meta.deviceStart || 0) + Math.floor(this.t / 1000);
+  var h = Math.floor(sec / 3600) % 24, m = Math.floor((sec % 3600) / 60);
+  setText(this.timeEl, (h < 10 ? '0' : '') + h + ':' + (m < 10 ? '0' : '') + m);
+};
+Runner.prototype.showCue = function(){
+  var b = this.view.querySelector('[data-primary]:not([hidden])');
+  if (!b) return;
+  var sr = this.screen.getBoundingClientRect(), br = b.getBoundingClientRect(), k = Director.scale || 1;
+  this.fingerEl.style.left = ((br.left + br.width / 2 - sr.left) / k) + 'px';
+  this.fingerEl.style.top = ((br.top + br.height / 2 - sr.top) / k) + 'px';
+  this.fingerEl.classList.add('show'); b.classList.add('press');
+};
+Runner.prototype.progress = function(){
+  if (this.done) return 1;
+  var s = this.steps[this.i];
+  return (this.starts[this.i] + Math.min(this.elapsed(), s.duration_ms)) / this.total;
+};
+Runner.prototype.toast = function(msg){
+  var t = this.toastEl, self = this;
+  t.textContent = msg; t.classList.add('show');
+  clearTimeout(this._tt); this._tt = setTimeout(function(){ t.classList.remove('show'); }, 1800);
+};
+Runner.prototype.onClick = function(e){
+  var b = e.target.closest('[data-act]');
+  if (!b || !this.view.contains(b)) return;
+  var a = b.getAttribute('data-act');
+  if (a === 'radio') {
+    var opts = b.parentElement.querySelectorAll('[role="radio"]');
+    for (var i = 0; i < opts.length; i++) opts[i].setAttribute('aria-checked', opts[i] === b ? 'true' : 'false');
+    return;
+  }
+  if (a === 'next') {
+    if (this.done) return;
+    if (Director.mode !== 'guided') { this.toast('Avanzamento automatico attivo'); return; }
+    var s = this.steps[this.i];
+    if (s.advance !== 'tap' || b.hidden) return;
+    if (!Director.playing) Director.setPlaying(true);
+    this.complete(); return;
+  }
+  if (a === 'alt') this.toast('Percorso alternativo non simulato');
+  else if (a === 'back') this.toast('Navigazione indietro non simulata');
+  else if (a === 'zoom') this.toast('Anteprima ingrandita non simulata');
+};
+
+/* =========================================================
+   DIRECTOR — global clock, controls, panel; supports 'single' and 'race' views
+   ========================================================= */
+var phonesEl = document.getElementById('phones');
+var panelEl = document.getElementById('panel');
+
+function TT(r){ return r.marks.home || r.marks.end || r.t; }
+var ROWS = [
+  {k:'Tempo', n:function(r){ return TT(r); }, time:1},
+  {k:'In attesa su caricamenti', n:function(r){ return r.waitMs; }, time:1},
+  {k:'Tocchi', n:function(r){ return r.c.taps; }},
+  {k:'Errori con ripetizione', n:function(r){ return r.c.errors; }},
+  {k:'Consensi e permessi', n:function(r){ return r.c.perms; }},
+  {k:'Riprese video', n:function(r){ return r.c.captures; }}
+];
+var BOX = {
+  asis: ['Cosa riceve la banca oggi', ['Video del documento, fronte e retro, da conservare', 'Video del volto con voce, da conservare', 'Esito dopo la sessione, con possibile revisione manuale']],
+  snaproof: ['Cosa riceve con snaproof', ['Dati letti dal chip del documento, firmati dallo Stato', 'Prova di presenza dal vivo e firma con la chiave hardware del telefono', 'Evidenze con marca temporale qualificata e sigillo, senza copie del documento']]
+};
+var ctrlEl = document.getElementById('ctrl'), vdEl = document.getElementById('vd'), hintEl = document.getElementById('hint');
+
+var Director = {
+  mode:'auto', speed:1, playing:false, view:'race', runners:[], last:0, scale:1,
+  init: function(){
+    var self = this;
+    ctrlEl.querySelector('[data-play]').addEventListener('click', function(){
+      if (self.runners.every(function(r){ return r.done; })) { self.reset(); self.setPlaying(true); return; }
+      self.setPlaying(!self.playing);
+    });
+    ctrlEl.querySelector('[data-reset]').addEventListener('click', function(){ self.reset(); });
+    var segs = ctrlEl.querySelectorAll('[data-seg] button');
+    for (var i = 0; i < segs.length; i++) segs[i].addEventListener('click', function(e){
+      var b = e.currentTarget, g = b.parentElement.getAttribute('data-seg'), v = b.getAttribute('data-v');
+      if (g === 'mode') { self.mode = v; self.runners.forEach(function(r){ r.cueOn = false; r.fingerEl.classList.remove('show'); var p = r.view.querySelector('.press'); if (p) p.classList.remove('press'); }); }
+      if (g === 'speed') self.speed = Number(v);
+      if (g === 'view' && v !== self.view) { self.setView(v); return; }
+      self.syncControls();
+    });
+    this.mount(['asis', 'snaproof']);
+    window.addEventListener('resize', function(){ self.fit(); });
+    if (window.ResizeObserver) new ResizeObserver(function(){ self.fit(); }).observe(phonesEl);
+    requestAnimationFrame(function loop(ts){ self.frame(ts); requestAnimationFrame(loop); });
+  },
+  mount: function(keys){
+    phonesEl.innerHTML = ''; phonesEl.className = 'race' + (keys.length === 1 ? ' one' : '');
+    this.runners = keys.map(function(k, i){
+      var m = FLOW_META[k] || {label:k}, lane = document.createElement('div');
+      lane.className = 'lane' + (k === 'snaproof' ? ' snp' : '');
+      lane.innerHTML = '<div class="lh pg"><div><h2>' + esc(m.label) + '</h2><div class="ck" data-clock="' + i + '" role="timer" aria-label="Tempo di sessione">00:00</div></div><span class="st" data-st="' + i + '">Pronto</span></div>' +
+        '<div class="rig"><div class="device-wrap"></div><div class="side"><p class="cap" data-now="' + i + '"></p><ol class="steps pg" data-phases="' + i + '"></ol></div></div>';
+      phonesEl.appendChild(lane);
+      return new Runner(k, lane.querySelector('.device-wrap'));
+    });
+    this.playing = false; vdEl.hidden = true; this.buildPanel(); this.fit();
+  },
+  setView: function(v){
+    if (v !== 'single' && !FLOWS.snaproof) return;
+    this.view = v; this.mount(v === 'race' ? ['asis', 'snaproof'] : (v === 'snaproof' ? ['snaproof'] : ['asis']));
+  },
+  setPlaying: function(p){ this.playing = p; document.body.classList.toggle('paused', !p); this.syncControls(); },
+  reset: function(){
+    this.runners.forEach(function(r){ r.reset(); r._k = null; });
+    this.setPlaying(false); vdEl.hidden = true; vdEl.innerHTML = '';
+  },
+  frame: function(ts){
+    var dt = this.last ? Math.min(ts - this.last, 250) : 0; this.last = ts;
+    if (this.playing && dt > 0) { var sdt = dt * this.speed; this.runners.forEach(function(r){ r.tick(sdt); }); }
+    this.updatePanel();
+  },
+  cell: function(b, t){ return '<div><b>' + b + '</b><span>' + t + '</span></div>'; },
+  onFinish: function(r){
+    var rs = this.runners, c = this.cell;
+    if (rs.length > 1 && r.key === 'snaproof' && !rs[0].done) {
+      vdEl.innerHTML = c(fmt(TT(r)), 'con snaproof, tempo stimato') + c('In corso', 'il flusso di oggi continua'); vdEl.hidden = false;
+    }
+    if (!rs.every(function(x){ return x.done; })) return;
+    this.setPlaying(false);
+    if (rs.length > 1) {
+      var a = rs[0], b = rs[1], ta = TT(a), tb = TT(b);
+      vdEl.innerHTML = c('−' + fmt(ta - tb), 'risparmiati su ' + fmt(ta)) + c(Math.round(ta / Math.max(1, tb)) + '×', 'più rapido, misurato contro stimato') + c(a.c.captures + ' → ' + b.c.captures, 'riprese video');
+    } else if (rs[0].key === 'snaproof') {
+      vdEl.innerHTML = c(fmt(TT(rs[0])), 'dalla scelta al conto attivo, stima') + c(rs[0].c.taps, 'tocchi') + c(rs[0].c.captures, 'ripresa dal vivo, nessun video del documento');
+    } else {
+      vdEl.innerHTML = c(fmt(TT(rs[0])), 'fino al rientro in app, esito in attesa') + c(fmt(rs[0].waitMs), 'in attesa su caricamenti') + c(rs[0].c.errors, 'errori con ripetizione');
+    }
+    vdEl.hidden = false;
+  },
+  fit: function(){
+    var n = this.runners.length || 1, lane = phonesEl.querySelector('.lane'); if (!lane) return;
+    var cs = getComputedStyle(lane), perW = lane.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight); if (window.innerWidth > 1100) perW -= 240;
+    var maxH = Math.max(300, Math.min(600, window.innerHeight * .62));
+    var s = Math.max(.3, Math.min(1, perW / 406, maxH / 860));
+    this.scale = s; document.documentElement.style.setProperty('--s', s.toFixed(3));
+  },
+  syncControls: function(){
+    var pb = ctrlEl.querySelector('[data-play]'), race = this.runners.length > 1;
+    var allDone = this.runners.every(function(r){ return r.done; });
+    pb.textContent = allDone ? 'Riavvia' : (this.playing ? 'Pausa' : (this.runners[0].t > 0 ? 'Riprendi' : (race ? 'Avvia il confronto' : 'Avvia')));
+    pb.setAttribute('aria-pressed', this.playing ? 'true' : 'false');
+    var segs = ctrlEl.querySelectorAll('[data-seg] button');
+    for (var i = 0; i < segs.length; i++) {
+      var g = segs[i].parentElement.getAttribute('data-seg'), v = segs[i].getAttribute('data-v');
+      var on = (g === 'mode' && v === this.mode) || (g === 'speed' && Number(v) === this.speed) || (g === 'view' && v === this.view);
+      segs[i].setAttribute('aria-pressed', on ? 'true' : 'false');
+    }
+    hintEl.hidden = this.mode !== 'guided';
+  },
+  buildPanel: function(){
+    var rs = this.runners, race = rs.length > 1;
+    rs.forEach(function(r, ri){
+      var ol = phonesEl.querySelector('[data-phases="' + ri + '"]');
+      ol.innerHTML = (r.meta.phases || []).map(function(p){
+        var dur = 0; r.steps.forEach(function(s){ if (s.phase === p.id) dur += s.duration_ms; });
+        return '<li data-phase="' + p.id + '"><i>✓</i>' + esc(p.label) + '<span>' + fmt(dur) + '</span></li>';
+      }).join('');
+      r._k = null;
+    });
+    var legend = ['user', 'wait', 'error', 'permission', 'system'].map(function(k){
+      var lb = k === 'permission' ? 'Consenso o permesso' : KIND[k].label;
+      return '<span style="--k:' + KIND[k].c + '"><i></i>' + lb + '</span>';
+    }).join('');
+    var tls = rs.map(function(r, ri){
+      var segs = r.steps.map(function(s, si){ return '<span data-seg-i="' + si + '" style="flex:' + s.duration_ms + ' 0 0;--k:' + KIND[s.kind].c + '" title="' + esc(s.label) + ' · ' + Math.round(s.duration_ms / 1000) + ' s"></span>'; }).join('');
+      return '<div class="tlwrap"><div class="tll">' + esc(r.meta.short || r.meta.label) + '</div><div class="tl" data-tl="' + ri + '">' + segs + '<span class="playhead" data-ph="' + ri + '" style="left:0"></span></div>' +
+        '<div class="tlscale"><span>00:00</span><span>' + fmt(r.total) + '</span></div></div>';
+    }).join('');
+    panelEl.innerHTML =
+      '<div class="tb"><table><tr><th></th>' + rs.map(function(r){ return '<th scope="col">' + esc(r.meta.short || r.meta.label) + '</th>'; }).join('') + (race ? '<th scope="col">Differenza</th>' : '') + '</tr>' +
+      ROWS.map(function(m, i){ return '<tr><th scope="row">' + esc(m.k) + '</th>' + rs.map(function(r, ri){ return '<td' + (r.key === 'snaproof' ? ' class="s"' : '') + ' data-m="' + i + '-' + ri + '">0</td>'; }).join('') + (race ? '<td class="d" data-d="' + i + '">—</td>' : '') + '</tr>'; }).join('') +
+      '<tr><th scope="row">Esito nella sessione</th>' + rs.map(function(r){ return r.key === 'snaproof' ? '<td class="s">Sì, ipotesi</td>' : '<td>No, in attesa</td>'; }).join('') + (race ? '<td class="d"></td>' : '') + '</tr></table></div>' +
+      '<div class="two"' + (race ? '' : ' style="grid-template-columns:minmax(0,1fr)"') + '>' + rs.map(function(r){ var b = BOX[r.key]; return '<div class="box' + (r.key === 'snaproof' ? ' snp' : '') + '"><h3>' + b[0] + '</h3><ul>' + b[1].map(function(x){ return '<li>' + x + '</li>'; }).join('') + '</ul></div>'; }).join('') + '</div>' +
+      '<div class="box wide"><h3>Dove va il tempo</h3>' + tls + '<div class="legend">' + legend + '</div></div>' +
+      '<p class="same"><b>Cosa non cambia.</b> La decisione resta alla banca, con profilo di rischio, controlli sulle liste e monitoraggio. Con Snaproof l’identità va attivata una volta, con lettura del chip del documento e prova di presenza: quel passaggio non è contato qui.</p>' +
+      '<p class="pnote">Flusso di oggi: sessione reale del 12/12/2026 su una banca digitale europea con modulo di verifica di terze parti; interfaccia ridisegnata e marchio inventato. Tempi misurati sulle schermate; dove manca la schermata successiva la durata è stimata. Flusso Snaproof: tempi stimati, non misurati, con accettazione automatica delle evidenze da parte della banca come ipotesi. Simulazione: nessun dato raccolto, nessun accesso a fotocamera o microfono.</p>';
+    this.syncControls();
+  },
+  updatePanel: function(){
+    var rs = this.runners, both = rs.length > 1 && rs[0].done && rs[1].done;
+    rs.forEach(function(r, i){
+      setText(phonesEl.querySelector('[data-clock="' + i + '"]'), fmt(TT(r)));
+      var ph = panelEl.querySelector('[data-ph="' + i + '"]'); if (ph) ph.style.left = (r.progress() * 100).toFixed(2) + '%';
+      ROWS.forEach(function(m, mi){ var n = m.n(r); setText(panelEl.querySelector('[data-m="' + mi + '-' + i + '"]'), m.time ? fmt(n) : n); });
+      var key = (r.done ? 'done' : r.i) + (r.t > 0 ? 'r' : 'p');
+      if (key === r._k) return; r._k = key;
+      var st = phonesEl.querySelector('[data-st="' + i + '"]');
+      st.textContent = r.done ? 'Finito in ' + fmt(TT(r)) : (r.t > 0 ? 'In corso' : 'Pronto'); st.className = 'st' + (r.done ? ' end' : (r.t > 0 ? ' run' : ''));
+      var s = r.done ? null : r.steps[r.i];
+      setText(phonesEl.querySelector('[data-now="' + i + '"]'), s ? (r.i + 1) + '/' + r.steps.length + ' · ' + (s.label || s.title) + ' · ' + Math.round(s.duration_ms / 1000) + ' s' + (s.est ? ' stimati' : '') : (r.meta.doneText || 'Sessione conclusa'));
+      var segs = panelEl.querySelectorAll('[data-tl="' + i + '"] [data-seg-i]');
+      for (var j = 0; j < segs.length; j++) segs[j].classList.toggle('past', r.done || j < r.i);
+      var order = (r.meta.phases || []).map(function(p){ return p.id; }), ci = s ? order.indexOf(s.phase) : order.length;
+      var lis = phonesEl.querySelectorAll('[data-phases="' + i + '"] li');
+      for (var k = 0; k < lis.length; k++) { lis[k].classList.toggle('ok', k < ci); lis[k].classList.toggle('cur', k === ci && r.t > 0); }
+    });
+    if (rs.length > 1) ROWS.forEach(function(m, mi){
+      var d = '—';
+      if (both) { var x = m.n(rs[0]) - m.n(rs[1]); d = x === 0 ? '0' : (x > 0 ? '−' : '+') + (m.time ? fmt(Math.abs(x)) : Math.abs(x)); }
+      setText(panelEl.querySelector('[data-d="' + mi + '"]'), d);
+    });
+    var k2 = this.playing + '|' + rs.map(function(r){ return r.done + ':' + (r.t > 0); }).join();
+    if (k2 !== this._ck) { this._ck = k2; this.syncControls(); }
+  }
+};
+
+/* Public API for phase 2:
+   KYCDemo.registerFlow('snaproof', {label, deviceStart, phases, outcome, outcomeShort}, steps)
+   then KYCDemo.Director.setView('race'). New screen types: add KYCDemo.R.<screen> = {html, update}. */
+window.KYCDemo = {
+  FLOWS: FLOWS, FLOW_META: FLOW_META, R: R, KIND: KIND, Director: Director, Runner: Runner,
+  registerFlow: function(key, meta, steps){ FLOWS[key] = steps; FLOW_META[key] = meta; }
+};
+
+Director.init();
+(function(){
+var B={bm1:[
+ ['s','00:28','Con Snaproof, identità già attivata','Consenso, sblocco e ripresa dal vivo con rotazione del volto.','Stima di progetto','Stima'],
+ ['','6 s – 54 s','Decisione automatica del fornitore di verifica','6 secondi dichiarati da Veriff; mediana di 54 secondi su rete 4G in una prova di terzi su 200 documenti. Non comprende il tempo di ripresa.','Veriff; Tech Insider, 2026','Fornitore e prova di terzi'],
+ ['','37 s – 112 s','Ripresa di documento e volto','37 secondi con ripresa guidata, 112 con caricamento semplice. Data del rilevamento non verificata.','Shufti','Dato del fornitore'],
+ ['m','06:56','Sessione misurata','Documento fronte e retro, video-selfie con voce, due ripetizioni per errore. Esito non arrivato nella sessione.','Sessione reale del 12/12/2026','Misura diretta, un caso']],
+bm2:[
+ ['','< 5 min','Piattaforme di apertura conto, Stati Uniti','Media dichiarata per l’apertura di un conto da privato, online e in filiale.','MANTL (Alkami), giugno 2026, citato da terzi','Dato del fornitore'],
+ ['','10 – 20 min','Conto online in Italia','Tempo indicato per completare la richiesta da casa, con SPID o riconoscimento del volto.','Punto Informatico, marzo 2026','Stima editoriale'],
+ ['','18 min','Tempo riferito dai consumatori','Media dichiarata dagli intervistati nel Regno Unito; quasi 35 minuti per chi ha avuto un’esperienza negativa.','Signicat, Battle to On-Board, 2016','Sondaggio'],
+ ['','75%','Banche oltre i 5 minuti','Quota di banche statunitensi che impiega più di cinque minuti per aprire un conto online.','Narmi, citato da terzi, 2026','Dato del fornitore']],
+bm3:[
+ ['','18:53','Soglia media di abbandono','Tempo dopo cui un consumatore europeo lascia la richiesta; erano 26 minuti nel 2020. Il 68% ha abbandonato almeno una richiesta nell’anno.','Signicat, Battle to Onboard 2022, 7.600 consumatori','Sondaggio'],
+ ['','40% → 70%','Abbandono al crescere della durata','Il 40% ha già abbandonato dopo 10 minuti, il 70% dopo 20.','Signicat, Battle to Onboard III, 2019','Sondaggio'],
+ ['','Subito – 48 ore','Identificazione in Italia, per metodo','SPID o CIE: immediata. Video-selfie: minuti. Bonifico da altro conto: 24–48 ore.','Pagamenti Digitali, 2026','Guida editoriale'],
+ ['','2 – 36 giorni','Dal modulo al conto utilizzabile','Due giorni lavorativi per le banche digitali britanniche, 36 per la banca tradizionale più lenta; da 24 a 120 clic.','Built for Mars, Regno Unito, 2020','Prova indipendente, datata']]};
+for(var k in B){document.getElementById(k).innerHTML=B[k].map(function(x){return '<article class="'+x[0]+'"><div class="v">'+x[1]+'</div><h3>'+x[2]+'</h3><p>'+x[3]+'</p><span class="src">Fonte: '+x[4]+'</span><span class="tg">'+x[5]+'</span></article>'}).join('')}
+})();
+
+document.body.classList.add('paused');
+})();
+</script>
+</body>
+</html>

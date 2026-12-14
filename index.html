@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Snaproof — demo e casi d'uso</title>
+<meta name="claude:search" content="Cinque sezioni in una pagina, scelte dalle schede in alto, con tema chiaro o scuro. La prima mette a confronto su due telefoni un onboarding KYC bancario attuale, con tempi misurati, e un flusso basato su prova d'identità riutilizzabile sul dispositivo. La seconda mostra su laptop un check-in online per hotel e voli, a mano e con conferma dal telefono. La terza è la mappa dei servizi che oggi chiedono di dimostrare l'identità, con norma di riferimento e spazio per una prova riutilizzabile.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+html{--bg:#08070F;--bar:#0C0A18;--ink:#F2F1FA;--mut:#9E99C4;--hair:rgba(255,255,255,.1);--on:#141130;--acc:#8E7BFF;color-scheme:dark}
+html[data-theme=light]{--bg:#F6F6FB;--bar:#FFFFFF;--ink:#111827;--mut:#5B6072;--hair:rgba(17,24,39,.12);--on:#EFEEFB;--acc:#3D35C9;color-scheme:light}
+html,body{height:100%;margin:0;background:var(--bg);color:var(--ink);font:15px/1.4 "Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
+header{position:fixed;top:0;left:0;right:0;z-index:5;transition:transform .28s ease;display:flex;align-items:center;gap:10px 16px;flex-wrap:wrap;padding:10px max(3vw,14px);border-bottom:1px solid var(--hair);background:var(--bar)}
+header svg{width:22px;height:22px;flex:none}
+header b{font-weight:700;font-size:18px;letter-spacing:-.02em;margin-right:6px}
+nav{display:flex;gap:4px;border:1px solid var(--hair);border-radius:100px;padding:4px}
+nav a{display:flex;align-items:center;min-height:38px;padding:0 16px;border-radius:100px;color:var(--mut);text-decoration:none;font-weight:600;font-size:14px;white-space:nowrap}
+nav a[aria-current=page]{background:var(--on);color:var(--ink);box-shadow:inset 0 0 0 1px var(--acc)}
+#th{margin-left:auto;min-height:38px;padding:0 14px;border-radius:100px;border:1px solid var(--hair);background:none;color:var(--ink);font:inherit;font-weight:600;font-size:13px;cursor:pointer}
+#th:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+nav a:focus-visible{outline:2px solid #8E7BFF;outline-offset:2px}
+header i{font:500 11px/1 "JetBrains Mono",ui-monospace,monospace;font-style:normal;letter-spacing:.12em;color:var(--mut)}
+header.hid{transform:translateY(-101%)}header:focus-within{transform:none}
+iframe{position:fixed;inset:0;width:100%;height:100%;border:0;display:block;background:var(--bg)}
+@media(prefers-reduced-motion:reduce){header{transition:none}}
+iframe[hidden]{display:none}
+@media(max-width:1180px){header i{display:none}nav{order:3;width:100%;overflow-x:auto}nav a{padding:0 12px;font-size:13px}}
+</style>
+</head>
+<body>
+<header>
+<svg viewBox="22.3 -4.3 214.9 215.3" aria-hidden="true" fill="currentColor"><path transform="matrix(.878817,-.477159,.477159,.878817,21.486626,15.316727)" d="M5.3 75.9C3.9 75.9 2.6 76.5 1.6 77.5.6 78.5 0 79.8 0 81.2V121.1C0 122.5.6 123.8 1.6 124.8 2.6 125.8 3.9 126.4 5.3 126.4H166.6C168 126.4 169.4 125.8 170.4 124.8 171.4 123.8 171.9 122.5 171.9 121.1V81.2C171.9 79.8 171.4 78.5 170.4 77.5 169.4 76.5 168 75.9 166.6 75.9H5.3Z"/><path transform="matrix(.878817,-.477159,.477159,.878817,-9.608101,95.676898)" d="M5.3 75.9C3.9 75.9 2.6 76.5 1.6 77.5.6 78.5 0 79.8 0 81.2V121.1C0 122.5.6 123.8 1.6 124.8 2.6 125.8 3.9 126.4 5.3 126.4H166.6C168 126.4 169.4 125.8 170.4 124.8 171.4 123.8 171.9 122.5 171.9 121.1V81.2C171.9 79.8 171.4 78.5 170.4 77.5 169.4 76.5 168 75.9 166.6 75.9H5.3Z"/></svg>
+<b>snaproof</b>
+<nav aria-label="Dimostrazioni"><a href="#kyc" data-v="kyc">Onboarding bancario</a><a href="#check-in" data-v="check-in">Check-in web</a><a href="#come-funziona" data-v="come-funziona">Come funziona</a><a href="#casi-uso" data-v="casi-uso">Casi d'uso</a><a href="#regole" data-v="regole">Regole e opportunità</a></nav>
+<button id="th" type="button"></button>
+<i>SIMULAZIONE</i>
+</header>
+<iframe id="f-kyc" title="Onboarding bancario: oggi contro Snaproof" data-src="kyc.html"></iframe>
+<iframe id="f-check-in" title="Check-in web per hotel e voli" data-src="checkin.html" hidden></iframe>
+<iframe id="f-come-funziona" title="Come funziona, vista tecnica" data-src="flusso.html" hidden></iframe>
+<iframe id="f-casi-uso" title="Mappa dei casi d'uso" data-src="casi.html" hidden></iframe>
+<iframe id="f-regole" title="Regole, limiti e opportunità" data-src="regole.html" hidden></iframe>
+<script>
+{
+const views=['kyc','check-in','come-funziona','casi-uso','regole'],root=document.documentElement,th=document.getElementById('th');
+let saved=null;try{saved=localStorage.getItem('sp-theme')}catch(e){}
+function theme(t,keep){root.dataset.theme=t;th.textContent=t==='dark'?'Tema chiaro':'Tema scuro';
+  for(const f of document.querySelectorAll('iframe'))try{f.contentWindow.postMessage({spTheme:t},'*')}catch(e){}
+  if(keep)try{localStorage.setItem('sp-theme',t)}catch(e){}}
+theme(saved||root.dataset.theme||'dark');
+th.onclick=()=>theme(root.dataset.theme==='dark'?'light':'dark',1);
+new MutationObserver(()=>{const t=root.dataset.theme;if(t&&th.textContent!==(t==='dark'?'Tema chiaro':'Tema scuro'))theme(t)}).observe(root,{attributes:true,attributeFilter:['data-theme']});
+for(const f of document.querySelectorAll('iframe'))f.addEventListener('load',()=>theme(root.dataset.theme));
+const hd=document.querySelector('header');let cur='kyc';
+function pad(){const h=hd.offsetHeight;for(const f of document.querySelectorAll('iframe'))try{f.contentWindow.postMessage({spPad:h},'*')}catch(e){}}
+new ResizeObserver(pad).observe(hd);
+for(const f of document.querySelectorAll('iframe'))f.addEventListener('load',pad);
+addEventListener('message',e=>{const d=e.data;if(!d)return;if(d.spReady){theme(root.dataset.theme);pad()}
+  if('spBar' in d){const f=document.getElementById('f-'+cur);if(f&&e.source===f.contentWindow)hd.classList.toggle('hid',!d.spBar)}});
+function show(){
+  const v=views.includes(location.hash.slice(1))?location.hash.slice(1):'kyc';cur=v;hd.classList.remove('hid');
+  for(const n of views){const f=document.getElementById('f-'+n),on=n===v;f.hidden=!on;if(on&&!f.src)f.src=f.dataset.src;
+    const a=document.querySelector('[data-v="'+n+'"]');on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')}
+}
+addEventListener('hashchange',show);show();
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Snaproof — come funziona</title>
+<meta name="claude:search" content="Spiegazione tecnica animata della verifica dell'identità in tre scenari: come funziona oggi con video di documento e volto caricati a un fornitore, come cambia con Snaproof grazie a chiave hardware, marca temporale qualificata e sigillo elettronico qualificato, e come funziona senza rete tra due persone. Schema con attori, pacchetti che si muovono e passi spiegati uno per uno.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#08070F;--panel:#141130;--ink:#F2F1FA;--mut:#9E99C4;--faint:#77739F;--acc:#8E7BFF;--btn:#5B52E0;--pr:#33D6C8;--warn:#F5B947;--neg:#FF7B94;--hair:rgba(255,255,255,.1);--card:rgba(20,17,48,.6);--soft:rgba(255,255,255,.05);--blob:rgba(61,53,201,.3);--mono:"JetBrains Mono",ui-monospace,Menlo,monospace}
+:root[data-theme=light]{color-scheme:light;--bg:#F6F6FB;--panel:#FFFFFF;--ink:#111827;--mut:#5B6072;--faint:#6B7280;--acc:#3D35C9;--btn:#3D35C9;--pr:#0B7F78;--warn:#8A5A00;--neg:#C8325A;--hair:rgba(17,24,39,.12);--card:#FFFFFF;--soft:#F3F3F9;--blob:rgba(91,82,224,.10)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(700px 520px at 6% -8%,var(--blob),transparent 70%),radial-gradient(620px 480px at 98% 10%,var(--blob),transparent 70%)}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
+h1,h2,h3{margin:0;font-weight:500;letter-spacing:-.025em;line-height:1.08;text-wrap:balance}
+.soft{color:var(--mut)}
+.eb{font:500 11px/1 var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--acc);margin:0 0 14px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<style>.emb body{padding-top:var(--sp-pad,64px)}.emb [id]{scroll-margin-top:calc(var(--sp-pad,64px) + 12px)}</style>
+<script>(function(){var d=document.documentElement;if(!d.dataset.theme)d.dataset.theme="dark";if(window.parent!==window){d.classList.add("emb");
+addEventListener("message",function(e){var m=e.data||{},t=m.spTheme;if(t==="dark"||t==="light")d.dataset.theme=t;if(typeof m.spPad==="number")d.style.setProperty("--sp-pad",m.spPad+"px")});
+var ly=0;addEventListener("scroll",function(){var y=Math.max(0,window.scrollY||0);if(Math.abs(y-ly)<8&&y>24)return;var up=y<ly||y<=24;ly=y;try{parent.postMessage({spBar:up?1:0},"*")}catch(e){}},{passive:true});
+try{parent.postMessage({spReady:1},"*")}catch(e){}}})()</script>
+</head>
+<body>
+<style>
+.hero{padding:clamp(20px,3vw,38px) 0 0}
+.hero h1{font-size:clamp(28px,4.2vw,48px);max-width:21ch}
+.hero p.l{font-size:clamp(15px,1.4vw,18px);font-weight:300;color:var(--mut);max-width:680px;margin:12px 0 0}
+.ctrl{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin:20px 0 0}
+.seg{display:inline-flex;flex-wrap:wrap;border:1px solid var(--hair);border-radius:22px;padding:4px;background:var(--soft)}
+.seg button{border:0;background:none;border-radius:100px;padding:0 16px;min-height:42px;font-weight:600;font-size:14px;color:var(--mut)}
+.seg button[aria-pressed=true]{background:var(--panel);color:var(--ink);box-shadow:inset 0 0 0 1px var(--acc)}
+.go{border:0;border-radius:100px;background:var(--btn);color:#fff;font-weight:700;min-height:46px;padding:0 24px;font-size:15px}
+.go.line{background:none;border:1px solid var(--hair);color:var(--ink);font-weight:600}
+.lay{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:18px;padding:20px 0 0;align-items:start}
+.pan{border:1px solid var(--hair);border-radius:22px;background:var(--card);padding:16px}
+.top{display:flex;align-items:flex-end;gap:14px;flex-wrap:wrap;margin-bottom:8px}
+.top .ck{font:700 clamp(32px,4vw,48px)/1 var(--mono);letter-spacing:-.03em}
+.top .cl{font-size:13px;color:var(--mut);padding-bottom:4px}
+.top .cap{margin-left:auto;font-size:14px;color:var(--ink);max-width:420px;text-align:right;min-height:40px}
+.scroll{overflow-x:auto}
+.dg{position:relative;aspect-ratio:1000/470;min-width:640px;overflow:hidden}
+.cv{position:absolute;left:0;top:0;width:1000px;height:470px;transform-origin:0 0}
+.cv svg{position:absolute;inset:0;width:1000px;height:470px}
+.ln{stroke:var(--hair);stroke-width:2;stroke-dasharray:5 7;fill:none}
+.ln.on{stroke:var(--acc);stroke-dasharray:none;stroke-width:2.5}
+.ln.ok{stroke:var(--pr);stroke-dasharray:none}
+.ln.bad.on{stroke:var(--neg)}
+.nd{position:absolute;width:210px;margin-left:-105px;margin-top:-38px;text-align:center}
+.nd .ic{width:76px;height:76px;border-radius:24px;margin:0 auto 8px;display:grid;place-items:center;background:var(--panel);border:1.5px solid var(--hair);color:var(--mut);transition:border-color .3s,box-shadow .3s,color .3s}
+.nd .ic svg{position:static;width:36px;height:36px}
+.nd.sp .ic{background:#5B52E0;border-color:#5B52E0;color:#fff}
+.nd.q .ic{border-color:var(--pr);color:var(--pr)}
+.nd.act .ic{border-color:var(--acc);color:var(--ink);box-shadow:0 0 0 6px color-mix(in srgb,var(--acc) 22%,transparent)}
+.nd.sp.act .ic{color:#fff}
+.nd.pulse .ic{animation:pu .7s ease-in-out infinite}
+@keyframes pu{50%{box-shadow:0 0 0 14px color-mix(in srgb,var(--pr) 26%,transparent);border-color:var(--pr)}}
+.nd b{display:block;font-size:18px;font-weight:600;line-height:1.2}
+.nd small{display:block;font-size:14.5px;color:var(--mut);line-height:1.3;margin-top:3px}
+.nd.later{opacity:.55}.nd.later.act{opacity:1}
+.pk{position:absolute;transform:translate(-50%,-50%);background:var(--acc);color:#fff;font:700 15px/1 var(--mono);padding:10px 14px;border-radius:100px;white-space:nowrap;box-shadow:0 6px 18px rgba(0,0,0,.35);pointer-events:none}
+.pk.bad{background:var(--neg)}.pk.sig{background:var(--pr);color:#04211B}
+.pk[hidden]{display:none}
+.badge{position:absolute;transform:translate(-50%,-50%);font:500 14px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--warn);border:1px dashed var(--warn);border-radius:100px;padding:8px 12px;background:var(--bg)}
+.pre{position:absolute;left:12px;top:8px;max-width:430px;font-size:15px;line-height:1.35;color:var(--mut);border:1px solid var(--hair);border-radius:12px;padding:8px 10px;background:var(--soft)}
+.pre b{color:var(--ink)}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.steps li button{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:26px 1fr;gap:10px;width:100%;padding:10px;border-radius:14px;font-size:14px;line-height:1.4;color:var(--mut)}
+.steps li button:focus-visible{outline:2px solid var(--acc)}
+.steps i{width:24px;height:24px;border-radius:50%;border:2px solid var(--faint);display:grid;place-items:center;font:700 11px/1 var(--mono);font-style:normal;color:var(--mut)}
+.steps b{display:block;color:var(--ink);font-weight:600;font-size:14.5px}
+.steps li.cur button{background:var(--soft);color:var(--ink)}.steps li.cur i{border-color:var(--acc);color:var(--ink)}
+.steps li.ok i{border-color:var(--pr);background:var(--pr);color:var(--bg)}
+.steps li.bad.ok i{border-color:var(--neg);background:var(--neg)}
+.steps em{font-style:normal;font:500 11px/1 var(--mono);color:var(--faint);margin-left:6px}
+.kp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:18px 0 0}
+.kp div{border:1px solid var(--hair);border-radius:22px;background:var(--card);padding:16px 18px;font-size:14px;color:var(--mut);line-height:1.35}
+.kp b{display:block;font:700 clamp(22px,2.6vw,30px)/1.1 var(--mono);color:var(--ink);letter-spacing:-.02em;margin-bottom:6px}
+.kp.good b{color:var(--pr)}
+.have{margin:18px 0 0;border:1px solid var(--pr);border-radius:22px;background:var(--card);padding:20px 22px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 26px}
+.have h2{grid-column:1/-1;font-size:20px;font-weight:600;letter-spacing:-.015em}
+.have h3{font-size:15px;font-weight:600;letter-spacing:0;color:var(--pr);margin-bottom:4px;line-height:1.3}
+.have p{margin:0;font-size:14.5px;color:var(--mut);line-height:1.45}
+.have p.w{grid-column:1/-1;border-top:1px solid var(--hair);padding-top:12px}
+.note{font-size:13px;color:var(--faint);margin:14px 0 0;max-width:920px}
+footer{border-top:1px solid var(--hair);padding:22px max(4vw,16px) 36px;color:var(--faint);font-size:13px;margin-top:34px}
+@media(max-width:1020px){.lay{grid-template-columns:minmax(0,1fr)}.top .cap{margin-left:0;text-align:left}}
+@media(max-width:700px){.kp,.have{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="hero"><div class="wrap">
+<p class="eb">Come funziona · vista tecnica</p>
+<h1>Chi manda cosa a chi<span class="soft">, passo per passo.</span></h1>
+<p class="l">Tre scenari animati: la verifica di oggi, la stessa verifica con Snaproof e la prova tra due persone senza rete.</p>
+<div class="ctrl">
+<div class="seg" role="group" aria-label="Scenario" id="sc"></div>
+<button class="go" id="play">Avvia</button><button class="go line" id="next">Passo successivo</button>
+</div>
+<div class="lay">
+ <div class="pan"><div class="top"><div><div class="ck" id="ck">00:00</div><div class="cl" id="cl"></div></div><p class="cap" id="cap" aria-live="polite"></p></div>
+  <div class="scroll"><div class="dg" id="dg"><div class="cv" id="cv"></div></div></div></div>
+ <div class="pan"><ol class="steps" id="st"></ol></div>
+</div>
+<div class="kp" id="kp"></div>
+<div class="have">
+ <h2>Cosa c'è già nella tecnologia Snaproof</h2>
+ <div><h3>Marca temporale qualificata</h3><p>Fissa data e ora dell'evidenza. Per il regolamento eIDAS, art. 41, gode della presunzione di esattezza di data e ora e di integrità dei dati: chi contesta deve provare il contrario.</p></div>
+ <div><h3>Sigillo elettronico qualificato</h3><p>Lega l'evidenza a chi l'ha emessa. Per l'art. 35 gode della presunzione di integrità dei dati e di correttezza dell'origine, in tutti gli Stati dell'Unione.</p></div>
+ <p class="w">Entrambi sono emessi da un prestatore di servizi fiduciari qualificato, cioè una autorità di certificazione vigilata. Danno valore di prova alle evidenze; non fanno di Snaproof un prestatore qualificato né un mezzo di identificazione.</p>
+</div>
+<p class="note">Schema di principio. I tempi del flusso di oggi vengono da una sessione misurata; quelli di Snaproof e dello scenario senza rete sono stime. Senza rete la marca temporale qualificata non si può ottenere: arriva alla prima connessione, e nel frattempo vale la firma del telefono.</p>
+</div></section>
+<footer>Snaproof · Come funziona · dicembre 2026</footer>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const MARK='<svg viewBox="22.3 -4.3 214.9 215.3" aria-hidden="true" fill="currentColor"><path transform="matrix(.878817,-.477159,.477159,.878817,21.486626,15.316727)" d="M5.3 75.9C3.9 75.9 2.6 76.5 1.6 77.5.6 78.5 0 79.8 0 81.2V121.1C0 122.5.6 123.8 1.6 124.8 2.6 125.8 3.9 126.4 5.3 126.4H166.6C168 126.4 169.4 125.8 170.4 124.8 171.4 123.8 171.9 122.5 171.9 121.1V81.2C171.9 79.8 171.4 78.5 170.4 77.5 169.4 76.5 168 75.9 166.6 75.9H5.3Z"/><path transform="matrix(.878817,-.477159,.477159,.878817,-9.608101,95.676898)" d="M5.3 75.9C3.9 75.9 2.6 76.5 1.6 77.5.6 78.5 0 79.8 0 81.2V121.1C0 122.5.6 123.8 1.6 124.8 2.6 125.8 3.9 126.4 5.3 126.4H166.6C168 126.4 169.4 125.8 170.4 124.8 171.4 123.8 171.9 122.5 171.9 121.1V81.2C171.9 79.8 171.4 78.5 170.4 77.5 169.4 76.5 168 75.9 166.6 75.9H5.3Z"/></svg>';
+const ic=d=>`<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
+const I={user:ic('<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/>'),app:ic('<rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M10.5 18.5h3"/>'),
+ cloud:ic('<path d="M7 18a4.5 4.5 0 0 1-.5-9A6 6 0 0 1 18 10a4 4 0 0 1 0 8Z"/>'),eye:ic('<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/>'),
+ box:ic('<rect x="3" y="4" width="18" height="5" rx="1"/><path d="M5 9v10h14V9M10 13h4"/>'),bank:ic('<path d="M3 10 12 4l9 6M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 20h18"/>'),
+ seal:ic('<circle cx="12" cy="10" r="6"/><path d="M12 7v3l2 1.5M8.5 15 7 21l5-2.5 5 2.5-1.5-6"/>'),sp:MARK};
+const SC={
+ oggi:{name:'1 · Oggi',cl:'tempo della sessione misurata',unit:'m',
+  nodes:{u:[110,250,'user','Persona','con il documento'],a:[350,250,'app','App del servizio','modulo di verifica'],f:[610,190,'cloud','Fornitore di verifica','server esterno'],r:[885,70,'eye','Controllo','automatico e umano'],x:[885,320,'box','Archivi','copie di documento e volto']},
+  steps:[['u','a','Documento','Ripresa del documento','In video, fronte e retro. Se la carta esce dall’inquadratura si ripete.',95],
+   ['a','f','Video','Caricamento','L’app carica i video al fornitore. La persona attende.',75],
+   ['f','a','Rifai','Controllo qualità','Fatto sul server, dopo l’invio: se l’immagine è sfocata si ricomincia.',55,'bad'],
+   ['u','a','Video-selfie','Ripresa del volto','Rotazione della testa e cifre lette ad alta voce, come prova di presenza.',95],
+   ['a','f','Video','Caricamento','Altro invio, altra attesa.',96],
+   ['f','x','Copie','Conservazione','Video di documento e volto restano negli archivi di servizio e fornitore.',0],
+   ['f','r','Analisi','Verifica','Controlli automatici e, se serve, revisione di un operatore.',0],
+   ['r','a','Esito','Risposta','Arriva dopo, con una notifica. Intanto il servizio è limitato.',0]],
+  kp:[['06:56','misurati, più l’attesa dell’esito'],['5 riprese','video di documento e volto, caricati a un server'],['Copie','di documento e volto conservate da terzi']]},
+ snaproof:{name:'2 · Con Snaproof',cl:'tempo stimato',unit:'s',good:1,
+  pre:'<b>Una volta sola:</b> lettura del chip del documento e prova di presenza. Poi l’identità resta sul telefono.',
+  nodes:{u:[110,270,'user','Persona',''],t:[350,270,'sp','Telefono con snaproof','chiave hardware','sp'],s:[650,120,'bank','Servizio','banca, sito, operatore'],q:[700,390,'seal','Prestatore qualificato','marca temporale e sigillo','q'],x:[890,130,'box','Evidenze','firmate, senza copie']},
+  steps:[['s','t','Richiesta','Il servizio chiede','Solo i dati necessari, con un numero casuale usa e getta.',4],
+   ['u','t','Consenso','Conferma e sblocco','La persona legge cosa viene chiesto e sblocca con volto o impronta.',10],
+   ['u','t','Ripresa live','Prova di presenza','Ripresa dal vivo con rotazione del volto a sinistra e a destra: prova che la persona è presente in quel momento.',9],
+   ['t','t','Firma','Firma del telefono','La chiave hardware firma la risposta. Non si può copiare su un altro dispositivo.',1,'sig'],
+   ['t','q','Impronta','Verso il prestatore qualificato','Parte solo l’impronta del pacchetto: nessun dato personale.',1],
+   ['q','t','Marca + sigillo','Data certa e origine','Tornano marca temporale qualificata e sigillo elettronico qualificato.',1,'sig'],
+   ['t','s','Evidenze','Consegna','Dati firmati dal chip, firma del telefono, marca e sigillo.',1,'sig'],
+   ['s','x','Verifica','Il servizio decide','Controlla le firme, decide e conserva le evidenze. Nessuna foto del documento.',1,'sig']],
+  kp:[['00:28','stimati, con esito nella stessa sessione'],['1 ripresa','dal vivo, con rotazione del volto'],['Nessuna copia','evidenze con marca temporale qualificata e sigillo']]},
+ offline:{name:'3 · Senza rete, tra persone',cl:'tempo stimato',unit:'s',good:1,
+  pre:'<b>Esempi:</b> provare l’età al bancone, firmare una consegna a mano, dare una delega, entrare a un evento.',badge:[410,160,'Nessuna rete'],
+  nodes:{a:[190,270,'sp','Chi dimostra','telefono con snaproof','sp'],b:[590,270,'sp','Chi verifica','telefono con snaproof','sp'],q:[880,270,'seal','Prestatore qualificato','alla prima connessione','q later']},
+  steps:[['b','a','Richiesta','Chi verifica chiede','Mostra un QR o avvicina il telefono: dentro c’è un numero casuale.',2],
+   ['a','a','Firma','Chi dimostra firma','Dopo conferma e sblocco, la chiave hardware firma una prova valida una volta sola.',3,'sig'],
+   ['a','b','Prova','Da telefono a telefono','Via QR o contatto, senza passare da internet.',2,'sig'],
+   ['b','b','Verifica','Controllo sul posto','Il telefono di chi verifica controlla la firma con le chiavi che ha già. Esito immediato.',1,'sig'],
+   ['b','q','Impronta','Quando torna la rete','L’impronta della prova riceve marca temporale qualificata e sigillo.',0]],
+  kp:[['00:08','stimati, sul posto'],['Zero rete','durante lo scambio'],['Dopo','marca temporale qualificata e sigillo alla prima connessione']]}
+};
+let key='oggi',i=0,p=0,play=false,gap=0,tsum=0,last=0;
+const cv=$('#cv'),dg=$('#dg');
+const fmt=s=>{s=Math.round(s);return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')};
+function build(){const c=SC[key];i=0;p=0;tsum=0;gap=0;
+ const pairs=[...new Set(c.steps.filter(s=>s[0]!==s[1]).map(s=>[s[0],s[1]].sort().join('-')))];
+ cv.innerHTML='<svg>'+pairs.map(k=>{const[a,b]=k.split('-'),A=c.nodes[a],B=c.nodes[b];return `<line class="ln" data-k="${k}" x1="${A[0]}" y1="${A[1]}" x2="${B[0]}" y2="${B[1]}"/>`}).join('')+'</svg>'+
+  (c.pre?`<div class="pre">${c.pre}</div>`:'')+(c.badge?`<div class="badge" style="left:${c.badge[0]}px;top:${c.badge[1]}px">${c.badge[2]}</div>`:'')+
+  Object.entries(c.nodes).map(([k,n])=>`<div class="nd ${n[5]||''}" data-n="${k}" style="left:${n[0]}px;top:${n[1]}px"><div class="ic">${I[n[2]]}</div><b>${n[3]}</b><small>${n[4]}</small></div>`).join('')+'<div class="pk" hidden></div>';
+ $('#st').innerHTML=c.steps.map((s,j)=>`<li class="${s[6]==='bad'?'bad':''}"><button data-j="${j}"><i>${j+1}</i><span><b>${s[3]}${s[5]?`<em>${c.unit==='m'?fmt(s[5]):s[5]+' s'}</em>`:''}</b>${s[4]}</span></button></li>`).join('');
+ $('#kp').className='kp'+(c.good?' good':'');$('#kp').innerHTML=c.kp.map(k=>`<div><b>${k[0]}</b>${k[1]}</div>`).join('');
+ $('#cl').textContent=c.cl;fit();draw()}
+function fit(){cv.style.transform=`scale(${dg.clientWidth/1000})`}
+new ResizeObserver(fit).observe(dg);
+function draw(){const c=SC[key],s=c.steps[Math.min(i,c.steps.length-1)],end=i>=c.steps.length,pk=cv.querySelector('.pk');
+ $('#ck').textContent=fmt(tsum+(end?0:(s[5]||0)*p));
+ [...$('#st').children].forEach((li,j)=>{li.classList.toggle('ok',j<i);li.classList.toggle('cur',j===i&&!end)});
+ cv.querySelectorAll('.nd').forEach(n=>{n.classList.remove('act','pulse')});cv.querySelectorAll('.ln').forEach(l=>l.classList.remove('on','bad'));
+ c.steps.slice(0,i).forEach(x=>{if(x[0]!==x[1])cv.querySelector(`[data-k="${[x[0],x[1]].sort().join('-')}"]`).classList.add('ok')});
+ if(end){pk.hidden=true;$('#cap').textContent=key==='oggi'?'Fine. Esito ancora in attesa, copie negli archivi.':'Fine. Evidenze firmate, nessuna copia del documento.';$('#play').textContent='Rivedi';return}
+ $('#cap').textContent=s[3]+'. '+s[4];
+ const A=c.nodes[s[0]],B=c.nodes[s[1]],na=cv.querySelector(`[data-n="${s[0]}"]`),nb=cv.querySelector(`[data-n="${s[1]}"]`);
+ na.classList.add('act');nb.classList.add('act');pk.className='pk'+(s[6]?' '+s[6]:'');pk.textContent=s[2];
+ if(s[0]===s[1]){na.classList.add('pulse');pk.hidden=false;pk.style.left=A[0]+'px';pk.style.top=(A[1]-66)+'px'}
+ else{const l=cv.querySelector(`[data-k="${[s[0],s[1]].sort().join('-')}"]`);l.classList.add('on');if(s[6]==='bad')l.classList.add('bad');
+  const e=p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2,dx=B[0]-A[0],dy=B[1]-A[1],len=Math.hypot(dx,dy),m=Math.min(70,len/3),t=(m+(len-2*m)*e)/len;
+  pk.hidden=false;pk.style.left=(A[0]+dx*t)+'px';pk.style.top=(A[1]+dy*t-(Math.abs(dy)<20?62:0))+'px'}}
+function adv(){const c=SC[key];if(i>=c.steps.length)return;tsum+=c.steps[i][5]||0;i++;p=0;gap=450}
+function tick(now){const dt=Math.min(60,now-last);last=now;
+ if(play){if(gap>0)gap-=dt;else{p+=dt/1700;if(p>=1){adv();if(i>=SC[key].steps.length){play=false}}}draw();if(play)$('#play').textContent='Pausa'}
+ requestAnimationFrame(tick)}
+$('#sc').innerHTML=Object.entries(SC).map(([k,c])=>`<button data-k="${k}" aria-pressed="${k===key}">${c.name}</button>`).join('');
+$('#sc').onclick=e=>{const b=e.target.closest('button');if(!b)return;key=b.dataset.k;[...$('#sc').children].forEach(x=>x.setAttribute('aria-pressed',x===b));play=false;$('#play').textContent='Avvia';build()};
+$('#play').onclick=()=>{if(i>=SC[key].steps.length){build()}play=!play;$('#play').textContent=play?'Pausa':'Riprendi';if(!play)draw()};
+$('#next').onclick=()=>{play=false;$('#play').textContent='Riprendi';if(i>=SC[key].steps.length)build();else adv();draw()};
+$('#st').onclick=e=>{const b=e.target.closest('button');if(!b)return;const c=SC[key],j=+b.dataset.j;play=false;$('#play').textContent='Riprendi';i=j;p=.5;tsum=c.steps.slice(0,j).reduce((a,s)=>a+(s[5]||0),0);draw()};
+build();last=performance.now();requestAnimationFrame(tick);
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches){play=true}
+}
+</script>
+</body>
+</html>
